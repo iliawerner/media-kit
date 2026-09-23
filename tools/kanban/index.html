@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Текущие видео Design Lovers">
+  <title>Video Board — Design Lovers</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tools/kanban/style.css">
+  <script src="/tools/kanban/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/tools/kanban">Design Lovers<span>Видео</span></a><span id="total"></span></header>
+  <main id="board" aria-label="Производство видео"><p class="loading">Загрузка…</p></main>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header class="reader-bar"><div><span id="reader-path"></span><h1 id="reader-title"></h1></div><button id="close" aria-label="Закрыть файл">✕</button></header>
+    <div id="reader-properties" hidden></div>
+    <div id="reader-scroll"><article id="document"></article></div>
+  </dialog>
+</body>
+</html>

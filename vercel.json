@@ -6,6 +6,10 @@
       "destination": "/tools/index.html"
     },
     {
+      "source": "/tools/kanban",
+      "destination": "/tools/kanban/index.html"
+    },
+    {
       "source": "/tools/kinetic-title",
       "destination": "/tools/kinetic-title/index.html"
     },
@@ -72,6 +76,29 @@
     {
       "source": "/healthcoach",
       "destination": "/healthcoach/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/tools/kanban/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' http://127.0.0.1:4317; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        }
+      ]
     }
   ]
 }
