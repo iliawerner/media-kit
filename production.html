@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1a1b26">
 <meta name="color-scheme" content="dark">
-<title>3D product films and 2D animation | Design Lovers</title>
-<link rel="canonical" href="https://design-lovers.com/production">
+<title>3D product films and 2D animation | Design Lovers Studio</title>
+<link rel="canonical" href="https://www.design-lovers.com/studio">
 <meta property="og:site_name" content="Design Lovers">
 <meta property="og:type" content="website">
-<meta property="og:title" content="3D product films and 2D animation by Design Lovers">
+<meta property="og:title" content="3D product films and 2D animation by Design Lovers Studio">
 <meta property="og:description" content="Watch eight short films by Ilia Werner’s motion design studio. See rates, delivery times and how to get a quote.">
-<meta property="og:url" content="https://design-lovers.com/production">
+<meta property="og:url" content="https://www.design-lovers.com/studio">
 <meta property="og:image" content="https://www.design-lovers.com/assets/production/fm1.webp">
 <meta property="og:image:width" content="1088">
 <meta property="og:image:height" content="612">
@@ -40,8 +40,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 [hidden]{display:none!important}
 main{max-width:1710px;width:91.2%;margin:0 auto;padding:clamp(38px,4.1vw,76px) 0 clamp(42px,4.2vw,80px)}
 header{display:grid;align-items:center;grid-template-columns:1fr 1.53fr 1.47fr;gap:var(--gutter);margin-bottom:clamp(45px,4.05vw,84px)}
-h1{isolation:isolate;position:relative;overflow:hidden;width:min(83%,clamp(185px,16vw,290px));aspect-ratio:1299/715;background:var(--ink);mix-blend-mode:screen}
-h1 img{position:absolute;top:-27.27%;left:-23.94%;width:147.81%;height:auto;filter:invert(1);mix-blend-mode:multiply}
 .identity{font-size:clamp(18px,1.48vw,25px);line-height:1.41;max-width:36ch;text-wrap:pretty}
 .identity a{white-space:nowrap}
 .shortcuts{display:none}
@@ -146,12 +144,27 @@ dialog:has(.credit:not([hidden])){width:min(94vw,calc((100dvh - 160px)*16/9),192
 @media(max-height:540px){.credit{display:none}dialog:has(.credit:not([hidden])){width:min(96vw,calc((100dvh - 70px)*16/9),1920px)}}
 @media(hover:none){.poster:after{content:"";position:absolute;right:11px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#10101cc9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4v16l13-8Z' fill='white'/%3E%3C/svg%3E") center/19px no-repeat}}
 
+header h1{position:relative;aspect-ratio:1557/891;width:min(85%,clamp(204px,17.3vw,315px));max-width:360px}
+@media(max-width:1110px){header h1{max-width:220px}}
+@media(max-width:640px){header h1{width:178px;max-width:70%}}
+.living-type{display:block;position:absolute;top:-7.52%;left:-5.395%;width:110.6455%;aspect-ratio:592/352;user-select:none;touch-action:pan-y pinch-zoom;-webkit-user-select:none;-webkit-touch-callout:none}
+@supports not (aspect-ratio:1/1){
+ header h1::before,.living-type::before{content:"";display:block;padding-top:57.226%}
+ .living-type::before{padding-top:59.4595%}
+}
+.living-type img,.living-type canvas{display:block;position:absolute;pointer-events:none}
+.living-type img{left:1.27705%;top:5.3694%;width:97.055%;height:auto}
+.living-type canvas{inset:0;width:100%;height:100%;visibility:hidden}
+.living-type.active canvas{visibility:visible}
+.living-type.active img{visibility:hidden}
+.living-type.hot{cursor:grab}.living-type.grip{cursor:grabbing}
 </style>
+<script defer src="/assets/production/lettering-c45a7c0734.js"></script>
 </head>
 <body>
 <main>
   <header>
-    <h1><a href="https://design-lovers.com/" aria-label="Design Lovers home"><img src="/assets/production/design-lovers.png" width="1920" height="1080" alt="Design Lovers"></a></h1>
+    <h1><a href="https://design-lovers.com/" aria-label="Design Lovers home" draggable="false"><span class="living-type"><img src="/assets/production/gothic-bb749f5812.webp" width="836" height="471" fetchpriority="high" alt="Design Lovers" draggable="false"><canvas width="592" height="352" aria-hidden="true"></canvas></span></a></h1>
     <div class="identity">
       <p><span class="wide">An independent motion design studio</span><span class="shortcuts"><a href="#products">3D product films</a> and <a href="#motion">2D animation</a></span> by&nbsp;Ilia&nbsp;Werner, creator of <a href="https://www.youtube.com/@design_lovers" target="_blank" rel="noopener noreferrer">Design Lovers on YouTube<span aria-hidden="true"> ↗</span></a></p>
     </div>
@@ -200,22 +213,22 @@ dialog:has(.credit:not([hidden])){width:min(94vw,calc((100dvh - 160px)*16/9),192
     </div>
     <div class="films">
       <a class="film" aria-label="Play Fixer for macOS, 35 seconds" href="/assets/production/fixer.mp4" data-loop="/assets/production/fixer-loop.mp4" aria-haspopup="dialog">
-        <span class="poster"><img src="/assets/production/fixer.webp" alt="" width="1088" height="612" decoding="async"></span>
+        <span class="poster"><img src="/assets/production/fixer.webp" loading="lazy" alt="" width="1088" height="612" decoding="async"></span>
         <span class="caption"><strong>Fixer for macOS</strong><time datetime="PT34.8S">0:35</time></span>
         <span class="note">Friday, 5:59 PM</span>
       </a>
       <a class="film" aria-label="Play Faces of Japanese Design, 21 seconds" href="/assets/production/japan.mp4" data-loop="/assets/production/japan-loop.mp4" aria-haspopup="dialog">
-        <span class="poster"><img src="/assets/production/japan.webp" alt="" width="1088" height="612" decoding="async"></span>
+        <span class="poster"><img src="/assets/production/japan.webp" loading="lazy" alt="" width="1088" height="612" decoding="async"></span>
         <span class="caption"><strong>Faces of Japanese Design</strong><time datetime="PT21.24S">0:21</time></span>
         <span class="note">Portraits and kinetic typography</span>
       </a>
       <a class="film" aria-label="Play Platform Atlas, 27 seconds" href="/assets/production/atlas.mp4" data-loop="/assets/production/atlas-loop.mp4" aria-haspopup="dialog">
-        <span class="poster"><img src="/assets/production/atlas.webp" alt="" width="1088" height="612" decoding="async"></span>
+        <span class="poster"><img src="/assets/production/atlas.webp" loading="lazy" alt="" width="1088" height="612" decoding="async"></span>
         <span class="caption"><strong>Platform Atlas</strong><time datetime="PT26.88S">0:27</time></span>
         <span class="note">Map illustration and storytelling</span>
       </a>
       <a class="film" aria-label="Play Winamp, 42 seconds" href="/assets/production/winamp.mp4" data-loop="/assets/production/winamp-loop.mp4" aria-haspopup="dialog">
-        <span class="poster"><img src="/assets/production/winamp-window.jpg" alt="" width="1088" height="612" decoding="async"></span>
+        <span class="poster"><img src="/assets/production/winamp-window.jpg" loading="lazy" alt="" width="1088" height="612" decoding="async"></span>
         <span class="caption"><strong>Winamp</strong><time datetime="PT42.32S">0:42</time></span>
         <span class="note">UI recreation and music editing</span>
       </a>

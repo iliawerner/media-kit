@@ -76,6 +76,10 @@
     {
       "source": "/healthcoach",
       "destination": "/healthcoach/index.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/production"
     }
   ],
   "headers": [
