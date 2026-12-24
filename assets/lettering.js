@@ -413,7 +413,7 @@ if(!ctx||!window.PointerEvent||navigator.connection?.saveData)return;
 const {Sculpture,W,H}=livingType();
 let scene,buffer,raf=0,prev=0,id=null,originX=0,originY=0,swallow=false,upTime=-1;
 let seen=true,ready=false,lastPointer=null,scrolled=false,keyTimer=0,preparing=false;
-const modalIsOpen=()=>viewer.open;
+const modalIsOpen=()=>!!viewer?.open;
 const canDraw=()=>ready&&seen&&!document.hidden&&!modalIsOpen()&&!reduce.matches;
 function sample(img) {
 const aux=document.createElement('canvas');
@@ -424,7 +424,7 @@ c.drawImage(img,0,0);return c.getImageData(0,0,aux.width,aux.height).data
 function size(){
 if(!ready||reduce.matches||!mark.offsetWidth)return;
 const dpr=window.devicePixelRatio||1;
-const width=Math.max(374,Math.min(592,Math.round(mark.getBoundingClientRect().width*Math.max(1.4,dpr))));
+const width=Math.max(374,Math.min(mark.offsetWidth>402?836:592,Math.round(mark.getBoundingClientRect().width*Math.max(1.4,dpr))));
 if(el.width===width&&buffer)return;
 el.width=width;el.height=Math.round(width*H/W);
 buffer=ctx.createImageData(width,el.height);scene.resize(width,buffer.data);
@@ -513,7 +513,7 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(mark);
 if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{
 seen=entry.isIntersecting;if(!seen)reset();else if(!ready)schedule();else resize()
 },{rootMargin:'20px'}).observe(mark);
-new MutationObserver(()=>{if(modalIsOpen())reset()}).observe(viewer,{attributes:true,attributeFilter:['open']});
+if(viewer)new MutationObserver(()=>{if(modalIsOpen())reset()}).observe(viewer,{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();else if(!ready)boot()});
 reduce.addEventListener?.('change',()=>{reset();if(!reduce.matches){if(!ready)boot();else resize()}});
 slot.addEventListener('click',e=>{

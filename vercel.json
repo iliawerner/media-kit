@@ -18,10 +18,6 @@
       "destination": "/tools/cheesy-wallpapers/index.html"
     },
     {
-      "source": "/v2",
-      "destination": "/v2/index.html"
-    },
-    {
       "source": "/tools/RRPT",
       "destination": "/tools/RRPT/index.html"
     },
@@ -40,33 +36,18 @@
     {
       "source": "/tools/teleprompter2",
       "destination": "/tools/teleprompter2/index.html"
-    },
-    {
-      "source": "/analytics",
-      "destination": "/analytics/index.html"
-    },
-    {
-      "source": "/behind",
-      "destination": "/behind/index.html"
-    },
-    {
-      "source": "/crt",
-      "destination": "/crt/index.html"
-    },
-    {
-      "source": "/badges",
-      "destination": "/badges/index.html"
-    },
-    {
-      "source": "/crt/badges",
-      "destination": "/crt/badges/index.html"
-    },
-    {
-      "source": "/studio",
-      "destination": "/production"
     }
   ],
   "headers": [
+    {
+      "source": "/tools/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
     {
       "source": "/tools/kanban/:path*",
       "headers": [
@@ -79,14 +60,22 @@
           "value": "nosniff"
         },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' http://127.0.0.1:4317; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/production",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/analytics",
+      "destination": "/media-kit",
+      "permanent": true
     }
   ]
 }

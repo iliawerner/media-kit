@@ -1,0 +1,25 @@
+.films{display:grid;align-items:start;gap:var(--gutter);grid-template-columns:repeat(4,minmax(0,1fr))}
+.film{display:block;min-width:0;text-decoration:none}
+.poster{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+.poster img,.mini{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.mini{pointer-events:none;opacity:0;transition:opacity .15s linear}
+.mini.visible{opacity:1}
+.caption{display:flex;align-items:baseline;justify-content:space-between;gap:.55em;line-height:1.25;margin-top:clamp(12px,.98vw,21px)}
+.caption strong{font-size:1.015em;letter-spacing:-.045em;text-wrap:balance}
+time{font-size:var(--small);color:var(--soft);white-space:nowrap;letter-spacing:-.02em}
+.note{display:block;color:var(--soft);font-size:var(--small);line-height:1.45;margin-top:.35em;text-wrap:pretty}
+.film:is(:hover,:focus-visible) time{color:var(--accent)}
+dialog{position:fixed;inset:0;width:min(94vw,calc((100dvh - 96px)*16/9),1920px);max-width:none;max-height:none;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgb(9 10 16 / .98)}
+html:has(dialog[open]){overflow:hidden}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:12px;line-height:1.26}
+#close{min-height:44px;display:flex;align-items:center;gap:10px}
+#close svg{width:1em;height:1em;stroke:currentColor;stroke-width:1.8}
+dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;outline-offset:-3px}
+dialog video:fullscreen{width:100%;height:100%}
+.problem{padding-top:10px;color:var(--accent)}
+.credit{padding:12px 2px 0;font-size:14px;color:var(--soft);letter-spacing:-.02em;line-height:1.4}
+dialog:has(.credit:not([hidden])){width:min(94vw,calc((100dvh - 160px)*16/9),1920px)}
+@media(max-height:540px){.credit{display:none}dialog:has(.credit:not([hidden])){width:min(96vw,calc((100dvh - 70px)*16/9),1920px)}}
+@media(hover:none){.poster:after{content:"";position:absolute;right:11px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#10101cc9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4v16l13-8Z' fill='white'/%3E%3C/svg%3E") center/19px no-repeat}}
+

@@ -21,153 +21,16 @@
 <meta name="description" content="Motion design studio by Ilia Werner. Browse short product films and 2D animation, compare rates and delivery times, and get a quote.">
 <link rel="preload" href="/assets/production/jetbrains-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/production/mono-bold.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Mono;src:url(/assets/production/jetbrains-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Mono;src:url(/assets/production/mono-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{
-  --bg:#1a1b26;--ink:#dbe1fb;--accent:#b9ee82;--soft:color-mix(in srgb,var(--ink) 77%,var(--bg));
-  --line:color-mix(in srgb,var(--ink) 27%,var(--bg));--gutter:clamp(18px,1.6vw,29px);
-  --measure:clamp(15px,1.165vw,19px);--small:clamp(13px,1.02vw,17px);
-}
-*{box-sizing:border-box}
-html{background:var(--bg);color:var(--ink);font:400 var(--measure)/1.45 Mono,monospace;letter-spacing:-.041em}
-body,p,h1,h2{margin:0}
-::selection{background:var(--accent);color:var(--bg)}
-a,button{color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:color-mix(in srgb,currentColor 56%,transparent)}
-a:hover,a:focus-visible,button:hover{color:var(--accent);text-decoration-color:currentColor}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-[hidden]{display:none!important}
-main{max-width:1710px;width:91.2%;margin:0 auto;padding:clamp(38px,4.1vw,76px) 0 clamp(42px,4.2vw,80px)}
-header{display:grid;align-items:center;grid-template-columns:1fr 1.53fr 1.47fr;gap:var(--gutter);margin-bottom:clamp(45px,4.05vw,84px)}
-.identity{font-size:clamp(18px,1.48vw,25px);line-height:1.41;max-width:36ch;text-wrap:pretty}
-.identity a{white-space:nowrap}
-.shortcuts{display:none}
-.contact{justify-self:end;max-width:40ch}
-.contact .question{font-size:1.12em;font-weight:700;margin-bottom:.15em}
-.contact p:not(.question){color:var(--soft);text-wrap:pretty;max-width:39ch}
-.links{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.5em;margin-top:.7em}
-.links a{color:var(--accent)}
-.links a:hover{background:var(--accent);color:var(--bg);text-decoration:none}
-footer{display:none}
-section{scroll-margin-top:30px}
-section+section{margin-top:clamp(42px,3.65vw,78px)}
-.terms{display:grid;grid-template-columns:1fr max-content;gap:6px 20px;align-items:baseline;margin-bottom:clamp(18px,1.55vw,28px)}
-.terms h2{display:flex;align-items:center;gap:clamp(20px,1.65vw,33px);font-size:clamp(25px,2.16vw,37px);letter-spacing:-.055em;line-height:1.15}
-.terms h2::after{content:"";height:1px;flex:1;background:var(--line)}
-.rate{text-align:right;color:var(--accent);line-height:1;font-size:clamp(20px,1.72vw,30px);letter-spacing:-.055em}
-.scope,.delivery{color:var(--soft)}
-.delivery{text-align:right}
-.films{display:grid;align-items:start;gap:var(--gutter);grid-template-columns:repeat(4,minmax(0,1fr))}
-.film{display:block;min-width:0;text-decoration:none}
-.poster{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
-.poster img,.mini{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.mini{pointer-events:none;opacity:0;transition:opacity .15s linear}
-.mini.visible{opacity:1}
-.caption{display:flex;align-items:baseline;justify-content:space-between;gap:.55em;line-height:1.25;margin-top:clamp(12px,.98vw,21px)}
-.caption strong{font-size:1.015em;letter-spacing:-.045em;text-wrap:balance}
-time{font-size:var(--small);color:var(--soft);white-space:nowrap;letter-spacing:-.02em}
-.note{display:block;color:var(--soft);font-size:var(--small);line-height:1.45;margin-top:.35em;text-wrap:pretty}
-.film:is(:hover,:focus-visible) time{color:var(--accent)}
-dialog{position:fixed;inset:0;width:min(94vw,calc((100dvh - 96px)*16/9),1920px);max-width:none;max-height:none;padding:0;border:0;background:transparent;color:var(--ink);overflow:visible}
-dialog::backdrop{background:rgb(9 10 16 / .98)}
-html:has(dialog[open]){overflow:hidden}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:12px;line-height:1.26}
-button{appearance:none;border:0;background:none;padding:0;letter-spacing:inherit;font:inherit;cursor:pointer}
-#close{min-height:44px;display:flex;align-items:center;gap:10px}
-#close svg{width:1em;height:1em;stroke:currentColor;stroke-width:1.8}
-dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;outline-offset:-3px}
-dialog video:fullscreen{width:100%;height:100%}
-.problem{padding-top:10px;color:var(--accent)}
-@media(min-width:1111px) and (max-height:830px){
- main{padding-top:3.8vh;padding-bottom:4.5vh}header{margin-bottom:4.8vh}
- h1{width:min(86%,max(179px,24vh))}section+section{margin-top:4.6vh}
- .terms{margin-bottom:16px}.caption{margin-top:11px}
-}
-@media(max-width:1110px){
- :root{--measure:16px;--small:14px;--gutter:24px}
- header{grid-template-columns:.78fr 1fr 1.22fr;gap:22px}
- .shortcuts{display:inline}.wide{display:none}
- h1{width:95%;max-width:190px}
- .identity{font-size:16px}.identity a{white-space:nowrap}
- .contact{font-size:15px}
- .films{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
- .terms{column-gap:12px}
-}
-@media(max-width:900px){
- main{width:89%;padding:36px 0}
- header{grid-template-columns:1fr 1.6fr;gap:26px;margin-bottom:38px}
- .identity{max-width:38ch}
- header .contact{grid-column:1/-1}
- .contact{width:100%;display:grid;grid-template-columns:1fr max-content;gap:3px 20px;max-width:none;align-items:center;font-size:16px}
- .contact p:not(.question){max-width:none}
- .links{grid-column:2;grid-row:1/3;justify-items:end;display:grid;margin:0}
- .terms{grid-template-columns:1fr max-content}
- .terms h2{gap:14px}
- .scope,.delivery{font-size:15px}
- footer{display:block;border-top:1px solid var(--line);padding-top:28px;margin-top:44px}
-}
-@media(max-width:640px){
- :root{--measure:16px;--small:14px}
- main{max-width:480px;width:calc(100% - 40px);padding:29px 0 32px}
- header{display:block;margin-bottom:33px}
- h1{width:158px;margin-bottom:21px}
- .identity{font-size:16px;max-width:none;line-height:1.52;text-wrap:pretty}
- .identity a{white-space:nowrap}
- .contact{display:block;font-size:15px}
- header .contact{margin-top:24px}
- .contact .question{font-size:17px}
- .contact p:not(.question){max-width:36ch;text-wrap:balance}
- .links{display:flex;align-items:center;gap:1px 1.35em;margin-top:1px}
- .links a{padding:10px 0}
- .terms{row-gap:7px;column-gap:10px;margin-bottom:18px}
- .terms h2{font-size:clamp(18px,5vw,23px);gap:9px}
- .rate{font-size:clamp(16px,4.45vw,19px)}
- .delivery,.scope{grid-column:1/-1;font-size:15px;text-align:left;line-height:1.42;text-wrap:pretty}
- .delivery{margin-top:-3px;color:var(--ink)}
- .films{grid-template-columns:1fr;gap:27px}
- .caption{margin-top:11px}
- .note{margin-top:4px;max-width:none}
- .toolbar{font-size:14px;padding:0 15px 8px}
-}
-@media(max-width:640px) and (orientation:portrait){dialog{width:100%}}
-@media(max-width:370px){
- main{width:calc(100% - 30px)}.identity{font-size:15px}
- .terms h2{font-size:16px}.rate{font-size:15px}.delivery,.scope{font-size:14px}
- .links{font-size:14px;gap:0 1em}
-}
-@media(prefers-reduced-motion:reduce){.mini{transition:none}}
-
-h1 a{display:block;position:absolute;inset:0}h1 a:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
-.credit{padding:12px 2px 0;font-size:14px;color:var(--soft);letter-spacing:-.02em;line-height:1.4}
-dialog:has(.credit:not([hidden])){width:min(94vw,calc((100dvh - 160px)*16/9),1920px)}
-@media(max-height:540px){.credit{display:none}dialog:has(.credit:not([hidden])){width:min(96vw,calc((100dvh - 70px)*16/9),1920px)}}
-@media(hover:none){.poster:after{content:"";position:absolute;right:11px;bottom:11px;width:34px;height:34px;border-radius:50%;background:#10101cc9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4v16l13-8Z' fill='white'/%3E%3C/svg%3E") center/19px no-repeat}}
-
-header h1{position:relative;aspect-ratio:1557/891;width:min(85%,clamp(204px,17.3vw,315px));max-width:360px}
-@media(max-width:1110px){header h1{max-width:220px}}
-@media(max-width:640px){header h1{width:178px;max-width:70%}}
-.living-type{display:block;position:absolute;top:-7.52%;left:-5.395%;width:110.6455%;aspect-ratio:592/352;user-select:none;touch-action:pan-y pinch-zoom;-webkit-user-select:none;-webkit-touch-callout:none}
-@supports not (aspect-ratio:1/1){
- header h1::before,.living-type::before{content:"";display:block;padding-top:57.226%}
- .living-type::before{padding-top:59.4595%}
-}
-.living-type img,.living-type canvas{display:block;position:absolute;pointer-events:none}
-.living-type img{left:1.27705%;top:5.3694%;width:97.055%;height:auto}
-.living-type canvas{inset:0;width:100%;height:100%;visibility:hidden}
-.living-type.active canvas{visibility:visible}
-.living-type.active img{visibility:hidden}
-.living-type.hot{cursor:grab}.living-type.grip{cursor:grabbing}
-</style>
-<script defer src="/assets/production/lettering-c45a7c0734.js"></script>
+<link rel="stylesheet" href="/assets/studio.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/lettering.js"></script>
 </head>
-<body>
+<body class="studio">
 <main>
   <header>
-    <h1><a href="https://design-lovers.com/" aria-label="Design Lovers home" draggable="false"><span class="living-type"><img src="/assets/production/gothic-bb749f5812.webp" width="836" height="471" fetchpriority="high" alt="Design Lovers" draggable="false"><canvas width="592" height="352" aria-hidden="true"></canvas></span></a></h1>
-    <div class="identity">
-      <p><span class="wide">An independent motion design studio</span><span class="shortcuts"><a href="#products">3D product films</a> and <a href="#motion">2D animation</a></span> by&nbsp;Ilia&nbsp;Werner, creator of <a href="https://www.youtube.com/@design_lovers" target="_blank" rel="noopener noreferrer">Design Lovers on YouTube<span aria-hidden="true"> ↗</span></a></p>
-    </div>
+    <h1><a href="/" aria-label="Design Lovers home" draggable="false"><span class="living-type"><img src="/assets/production/gothic-bb749f5812.webp" width="836" height="471" fetchpriority="high" alt="Design Lovers" draggable="false"><canvas width="592" height="352" aria-hidden="true"></canvas></span></a></h1>
+    <nav aria-label="Sections"><a href="/studio" aria-current="page">Studio</a><span aria-hidden="true">/</span><a href="/media-kit">Media Kit</a></nav>
+    <p class="identity">The motion design studio behind Design Lovers on <a href="https://www.youtube.com/@design_lovers" target="_blank" rel="noopener noreferrer">YouTube<span aria-hidden="true"> ↗</span></a>.</p>
     <div class="contact">
       <p class="question">Have a product in mind?</p>
       <p>Send us a link. We’ll suggest a concept and a price.</p>
