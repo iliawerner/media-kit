@@ -42,16 +42,8 @@
       "destination": "/tools/teleprompter2/index.html"
     },
     {
-      "source": "/reports/100",
-      "destination": "/reports/100/index.html"
-    },
-    {
       "source": "/analytics",
       "destination": "/analytics/index.html"
-    },
-    {
-      "source": "/pre-riyan-clients",
-      "destination": "/pre-riyan-clients/index.html"
     },
     {
       "source": "/behind",
@@ -68,14 +60,6 @@
     {
       "source": "/crt/badges",
       "destination": "/crt/badges/index.html"
-    },
-    {
-      "source": "/showrunner-wiki-demo",
-      "destination": "/showrunner-wiki-demo/index.html"
-    },
-    {
-      "source": "/healthcoach",
-      "destination": "/healthcoach/index.html"
     },
     {
       "source": "/studio",
