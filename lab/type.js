@@ -1,30 +1,114 @@
-{
-  const {logo,heading,card}=window.DL;
-  const stage=document.querySelector('main');
-  const still=matchMedia('(prefers-reduced-motion:reduce)');
-  const collection=(i)=>`
-    <section class="entry">
+(() => {
+  'use strict';
+  const {heading, card} = window.DL;
+  const stage = document.querySelector('main');
+  const modal = document.querySelector('#watch');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const names = ['studio','kit'];
+
+  const collection = i => `
+    <section class="entry ${names[i]}" data-side="${names[i]}">
       ${heading(i)}
-      <div class="examples" role="group" aria-label="${i?'Popular episodes':'Studio films'}">
-        ${(i?[4,7,5,6]:[0,1,2,3]).map((id,j)=>`
-          <div class="mount" style="--i:${j}">${card(id)}</div>`).join('')}
+      <div class="examples" role="group" aria-label="${i ? 'Popular episodes' : 'Studio films'}">
+        ${(i ? [4,7,5,6] : [0,1,2,3]).map(id => `<div class="mount">${card(id)}</div>`).join('')}
       </div>
     </section>`;
-  stage.innerHTML=`<div class="brand">${logo}</div><div class="type">${collection(0)}${collection(1)}</div>`;
-  stage.querySelectorAll('h2').forEach(h=>{
-    const title=h.textContent;
-    h.setAttribute('aria-label',title);
-    h.innerHTML=Array.from(title,(c,i)=>`<span aria-hidden="true" style="--n:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
-  });
-  stage.querySelectorAll('.mount').forEach(slot=>{
-    slot.addEventListener('pointermove',e=>{
-      if(e.pointerType==='touch' || still.matches)return;
-      const b=slot.getBoundingClientRect();
-      const x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),
-            y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));
-      slot.style.setProperty('--yaw',18*(x-.5)+'deg');
-      slot.style.setProperty('--pitch',14*(.5-y)+'deg');
-      slot.style.setProperty('--light',Math.round(x*100)+'%');
+  stage.innerHTML = `
+    <h1 class="brand" aria-label="Design Lovers" tabindex="0">
+      <canvas class="gems" aria-hidden="true"></canvas>
+      <span class="eye" aria-hidden="true"><img alt="" src="eye.webp" draggable="false"><canvas></canvas></span>
+    </h1>
+    ${collection(0)}${collection(1)}`;
+  const logo = stage.querySelector('.brand');
+  const entries = [...stage.querySelectorAll('.entry')];
+  let view = 'center', unlock, delay, exit, pointerStart;
+
+  // The resting posters and the open poster have different hit regions.
+  // Never use :hover to drive the track: the moving edge can cross a still pointer.
+  function show(next, keyboard = false) {
+    clearTimeout(exit);
+    if (next === view) return;
+    clearTimeout(unlock);
+    clearTimeout(delay); delay = 0;
+    view = stage.dataset.view = next;
+    entries.forEach(panel => {
+      panel.classList.toggle('current', panel.dataset.side === next);
+      panel.classList.remove('ready');
     });
+    const panel = entries.find(p => p.dataset.side === next);
+    if (panel) {
+      const enable = () => panel.classList.add('ready');
+      if (keyboard || still.matches) enable();
+      else unlock = setTimeout(enable, 410);
+    }
+    stage.dispatchEvent(new Event('reframe'));
+  }
+  stage.dataset.view = view;
+  function reset() { show('center'); }
+  function choose(e) {
+    if (e.pointerType === 'touch' || e.buttons || modal.open) return;
+    clearTimeout(exit);
+    const vertical = portrait.matches;
+    const axis = vertical ? e.clientY/innerHeight : e.clientX/innerWidth;
+    if (view !== 'center') {
+      const along = view === 'studio' ? axis : 1-axis;
+      if (along > .766 && !e.target.closest('.current')) {
+        reset();
+        return;
+      }
+      // Leaving above/below the work also gives the mark its space back.
+      if (!vertical && (e.clientY < innerHeight*.045 || e.clientY > innerHeight*.955)) {
+        exit = setTimeout(reset, 160);
+      }
+      return;
+    }
+    const i = axis < .5 ? 0 : 1;
+    const panel = entries[i], box = panel.getBoundingClientRect();
+    const inside = e.clientX >= box.left-12 && e.clientX <= box.right+12 &&
+                   e.clientY >= box.top-16 && e.clientY <= box.bottom+16;
+    const edge = Math.min(axis, 1-axis);
+    if (inside && edge < (vertical ? .29 : .21)) {
+      if (!delay) delay = setTimeout(() => { delay = 0; if (!modal.open) show(panel.dataset.side); }, 55);
+    } else { clearTimeout(delay); delay = 0; }
+  }
+  stage.addEventListener('pointermove', choose);
+  document.documentElement.addEventListener('pointerleave', e => {
+    clearTimeout(delay); delay = 0;
+    if (e.pointerType !== 'touch' && !e.buttons && !modal.open) exit = setTimeout(reset, 240);
   });
-}
+  stage.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    show(e.target.closest('.entry')?.dataset.side || 'center', true);
+  }, true);
+  stage.addEventListener('click', e => {
+    const panel = e.target.closest('.entry');
+    if (panel && panel.dataset.side !== view) {
+      e.preventDefault();
+      show(panel.dataset.side);
+    } else if (!panel && !logo.classList.contains('grip')) reset();
+  }, true);
+  stage.addEventListener('pointerdown', e => {
+    pointerStart = null;
+    if (e.pointerType === 'touch' && !e.target.closest('.clip,.brand')) {
+      pointerStart = { x:e.clientX, y:e.clientY };
+    }
+  });
+  stage.addEventListener('pointerup', e => {
+    if (!pointerStart) return;
+    const dx = e.clientX-pointerStart.x, dy = e.clientY-pointerStart.y;
+    pointerStart = null;
+    const [travel, cross] = portrait.matches ? [dy,dx] : [dx,dy];
+    if (Math.abs(travel) < Math.max(46, Math.abs(cross)*1.3)) return;
+    show(view === 'center' ? names[travel > 0 ? 0 : 1] : 'center');
+  });
+  document.addEventListener('keydown', e => {
+    if (modal.open || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.key === 'Escape') { reset(); logo.focus({preventScroll:true}); return; }
+    const i = ['ArrowLeft','ArrowUp'].includes(e.key) ? 0 : ['ArrowRight','ArrowDown'].includes(e.key) ? 1 : -1;
+    if (i < 0) return;
+    e.preventDefault();
+    show(names[i],true);
+    entries[i].querySelector('.destination').focus({preventScroll:true});
+  });
+})();
