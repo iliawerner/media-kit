@@ -1,12 +1,12 @@
-// The fan is measured in deck widths. Each print has a flexible surface and its
-// own contact shadow. HTML links stay in place if WebGL or decoding fails.
+// Every print has a flexible surface and a contact shadow. Positions come
+// from the real links, in units of the gallery width, with y increasing down.
 (() => {
 'use strict';
 const vertex = `
 attribute vec2 point;
 uniform vec3 angle, center;
 uniform vec2 viewport;
-uniform float curl;
+uniform float curl, size;
 varying vec2 paper;
 varying vec3 normal, eye;
 mat2 spin(float t) {
@@ -22,12 +22,12 @@ vec3 rotate(vec3 v) {
 void main() {
   paper = point;
   float arc = point.x + .34*point.y;
-  vec3 p = rotate(vec3(point,curl*(arc*arc-.1)))*.49;
+  vec3 p = rotate(vec3(point,curl*(arc*arc-.1)))*size;
   normal = rotate(normalize(vec3(-2.*curl*arc*vec2(1.,.34),1.)));
   eye = vec3(-p.xy,1.55-center.z-p.z);
   float w = eye.z/1.55;
   vec2 projected = center.xy + p.xy/w;
-  vec2 pos = (projected-vec2(.5,viewport.y*.5)) * vec2(2.,-2.) / (viewport*vec2(1.34,1.78));
+  vec2 pos = (projected-vec2(.5,viewport.y*.5)) * vec2(2.,-2.) / viewport;
   gl_Position = vec4(pos*w,0.,w);
 }`;
 const fragment = `
@@ -35,7 +35,7 @@ precision highp float;
 varying vec2 paper;
 varying vec3 normal, eye;
 uniform sampler2D cover, film;
-uniform float blendIn, height, pixel, focus, pan, opacity;
+uniform float blendIn, height, pixel, focus, lightLevel;
 uniform vec2 offset;
 float outline(vec2 p, float radius) {
   vec2 q = abs(p) - vec2(.5,.28125) + radius;
@@ -63,8 +63,7 @@ void main() {
     outColor = mix(outColor,vec4(.56,.54,.53,1.),side);
     if(d<pixel) {
       vec2 uv = clamp(paper*vec2(1.,1.7777778)+.5,0.,1.);
-      vec2 artwork=vec2(uv.x-pan*(1.-smoothstep(.0,.93,height)),uv.y);
-      vec3 print = texture2D(cover,artwork).rgb;
+      vec3 print = texture2D(cover,uv).rgb;
       if(blendIn>0.) print=mix(print,texture2D(film,uv).rgb,blendIn);
       vec3 n=normalize(normal), v=normalize(eye);
       vec3 r=reflect(-v,n);
@@ -81,7 +80,7 @@ void main() {
       outColor=mix(outColor,vec4(color,1.),1.-smoothstep(-pixel,pixel,d));
     }
   }
-  gl_FragColor=outColor*opacity;
+  gl_FragColor=vec4(outColor.rgb*lightLevel,outColor.a);
 }`;
 
 function init(gl, cards) {
@@ -102,7 +101,7 @@ function init(gl, cards) {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const uniforms={};
-  for(const name of ['viewport','pixel','cover','film','blendIn','angle','center','curl','height','focus','offset','opacity','pan'])
+  for(const name of ['viewport','pixel','cover','film','blendIn','angle','center','curl','height','focus','offset','size','lightLevel'])
     uniforms[name]=gl.getUniformLocation(program,name);
 
   // Additional room outside the image accommodates the penumbra at full lift.
@@ -144,11 +143,11 @@ function init(gl, cards) {
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(uniforms.viewport,1,ratio);
-    gl.uniform1f(uniforms.pixel,1.34/(.49*canvas.width)*.78);
-    // Blend through the overlap while a card slides out of the pack.
-    // This keeps it from abruptly cutting in front of its neighbours.
-    function drawCard(card,opacity) {
-      const {x,y,z,rx,ry,rz,curl,lift}=card.pose;
+    for(const card of ordered) {
+      const {x,y,z,rx,ry,rz,curl,lift,size,lightLevel}=card.pose;
+      gl.uniform1f(uniforms.pixel,.78/(canvas.width*size));
+      gl.uniform1f(uniforms.size,size);
+      gl.uniform1f(uniforms.lightLevel,lightLevel);
       const playing=card.mix>0 && card.video?.readyState>=2;
       if(playing && (lastSource!==card.video || lastFrame!==card.frame)){
         gl.activeTexture(gl.TEXTURE1);
@@ -161,20 +160,11 @@ function init(gl, cards) {
       gl.uniform3f(uniforms.center,x,y,z);
       gl.uniform3f(uniforms.angle,rx,ry,rz);
       gl.uniform1f(uniforms.height,lift);
-      gl.uniform1f(uniforms.pan,card.pan);
-      gl.uniform1f(uniforms.opacity,opacity);
       gl.uniform1f(uniforms.curl,curl);
       gl.uniform1f(uniforms.blendIn,playing?card.mix:0);
       gl.uniform1f(uniforms.focus,card.outline?1:0);
       gl.uniform2f(uniforms.offset,Math.sin(rz+.19),Math.cos(rz+.19));
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-    }
-    const stack=ordered.slice().sort((a,b)=>a.rank-b.rank);
-    for(const c of stack) if(c.lift<.79) drawCard(c,1);
-    for(const c of stack) {
-      if(c.lift<=.12) continue;
-      const p=Math.min(1,(c.lift-.12)/.67);
-      drawCard(c,p*p*(3-2*p));
     }
   };
 }
@@ -198,8 +188,8 @@ window.cardSurface = async (deck,cards,refresh)=>{
   deck.append(canvas);
   return (ordered,w,h)=>{
     if(!draw) return;
-    const dpr=Math.min(2.25,Math.max(1.35,window.devicePixelRatio||1));
-    const cw=Math.round(w*1.34*dpr),ch=Math.round(h*1.78*dpr);
+    const dpr=Math.min(2.25,2200/w,2240/h,Math.max(1.25,window.devicePixelRatio||1));
+    const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
     if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
     try{
       draw(ordered,h/w);
