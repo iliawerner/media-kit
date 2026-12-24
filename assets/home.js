@@ -217,7 +217,9 @@ function mount(deck,side) {
     if(retained&&picked>=0){
       const {pose}=cards[picked];
       const dx=Math.abs(x-pose.x);
-      if((y<.202&&dx<.303)||(y<.25&&dx<.116)) return picked;
+      // The lifted preview owns the upper strip. Below it, always use
+      // the same four exposed regions, even during an interrupted spring.
+      if(y<.186&&dx<.303) return picked;
     }
     let best=-1;
     for(const c of cards){
