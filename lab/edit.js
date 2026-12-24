@@ -57,7 +57,7 @@
     clearTimeout(rest);cancelAnimationFrame(painting);current=link;
     if(link){
       const b=link.parentElement.getBoundingClientRect(), row=link.parentElement.parentElement.getBoundingClientRect();
-      if(!seq.matches(':hover'))move((b.x-row.x+b.width/2)/row.width);
+      if(!seq.matches(':hover')||matchMedia('(pointer:coarse)').matches)move((b.x-row.x+b.width/2)/row.width);
       lastTime=0;
       draw(performance.now());
     }else rest=setTimeout(()=>main.classList.remove('monitoring'),130);

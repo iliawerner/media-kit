@@ -92,7 +92,7 @@
   }
 
   let hand=null, selected=null, motionId=0, until=0, projectionId=0, lastPaint=-100;
-  let releaseTimer, clickGuard=0, drift=0, swing=0, rise=0, drop=0;
+  let poppedUntil=0, releaseTimer, clickGuard=0, drift=0, swing=0, rise=0, drop=0;
   const readEye=()=>{
     if(!still.complete || !still.naturalWidth) return;
     const active=live.parentNode.classList.contains('active');
@@ -106,7 +106,7 @@
     const r=cinema.getBoundingClientRect(), b=lens.getBoundingClientRect();
     if(!r.width) return;
     const x=b.x+b.width*.2432, y=b.y+b.height*.7665;
-    const goal=hand?.lost?1:0;
+    const goal=hand?.lost || t<poppedUntil ? 1 : 0;
     if(goal||rise>.001||Math.abs(drop)>.001) {
       drop+=(goal-rise)*.094;
       rise+=drop*=.72;
@@ -123,7 +123,7 @@
       beam.style.clipPath=`polygon(${x-r.x}px ${y-r.y}px,${s.left-r.x+8}px ${s.top-r.y+8}px,${s.left-r.x+8}px ${s.bottom-r.y-8}px)`;
       gaze({x:s.left+s.width*.5,y:s.top+s.height*.5});
     }
-    if(t<until || goal||rise>.001) motionId=requestAnimationFrame(draw);
+    if(t<until || goal||rise>.001||Math.abs(drop)>.001) motionId=requestAnimationFrame(draw);
   }
   function wake(duration=0){
     until=Math.max(until,performance.now()+duration);
@@ -146,6 +146,7 @@
   function focus(clip) {
     clearTimeout(releaseTimer);
     if(hand?.moved||reduced.matches || selected===clip) return;
+    poppedUntil=0;
     selected=clip;
     cinema.classList.add('on');
     if(!projectionId) projectionId=requestAnimationFrame(project);
@@ -194,14 +195,15 @@
   });
   function release(e) {
     if(!hand || (e.pointerId!==undefined && hand.id!==e.pointerId))return;
-    const {reel,moved}=hand;
+    const {reel,moved,lost}=hand;
     hand=null;
     if(!moved)return;
     clickGuard=performance.now()+420;
+    if(lost)poppedUntil=performance.now()+480;
     swing=0;
     reel.classList.remove('pulling');
     reel.style.removeProperty('--x');reel.style.removeProperty('--y');
-    wake(680);
+    wake(1140);
   }
   for(const event of ['pointerup','pointercancel','blur'])addEventListener(event,release);
   main.addEventListener('click',e=>{

@@ -48,18 +48,18 @@
     item.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')choose()});
     item.addEventListener('focusin',choose);
     item.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')choose()});
-    item.addEventListener('focusout',()=>reveal(50));
+    item.addEventListener('focusout',()=>reveal(50.8));
   });
   stage.addEventListener('pointermove',e=>{
     if(finger||e.buttons||e.pointerType==='touch'||e.target.closest('.chapter'))return;
     const x=e.clientX/innerWidth;
-    reveal(50-(x-.5)*125);
+    reveal(50.8-(x-.5)*125);
   });
-  stage.addEventListener('pointerleave',e=>{if(!finger&&e.pointerType!=='touch')reveal(50)});
+  stage.addEventListener('pointerleave',e=>{if(!finger&&e.pointerType!=='touch')reveal(50.8)});
   handle.addEventListener('input',()=>reveal(+handle.value,true));
   handle.addEventListener('pointerdown',()=>{finger=true;room.classList.add('hold')});
   function release(){finger=false;room.classList.remove('hold')}
   for(const type of ['pointerup','pointercancel'])window.addEventListener(type,release);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)reveal(50)});
-  window.addEventListener('blur',()=>reveal(50));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reveal(50.8)});
+  window.addEventListener('blur',()=>reveal(50.8));
 }

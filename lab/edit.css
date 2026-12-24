@@ -43,7 +43,8 @@ output{font-size:1.42em;color:var(--head);font-variant-numeric:tabular-nums;lett
  .destination p{font-size:clamp(14px,2.67cqw,19px);max-width:31ch;text-wrap:balance;margin:0}
  .timeline{width:100%;height:17cqw;gap:.6cqw}
  .track+.track{margin-top:4cqw}
- .playhead{display:none}
+ .playhead{bottom:auto;height:4.4cqw;width:1.5px}
+ .playhead::before{width:2cqw}
  .clip .label{padding:0 1cqw;font-size:1.9cqw;justify-content:center;height:24%}
  .label em{display:none}
  .clip>img,.clip>video{height:76%}
@@ -52,6 +53,8 @@ output{font-size:1.42em;color:var(--head);font-variant-numeric:tabular-nums;lett
 @media(max-width:650px) and (orientation:portrait){
  .viewfinder{width:min(87cqw,50svh)}
  .clock{margin-bottom:5cqw;height:6cqw}
+ .playhead{height:6cqw}
+ .playhead::before{width:2.6cqw}
  .ruler span:nth-child(even){display:none}
  .track{gap:3cqw}
  .track+.track{margin-top:7cqw}
