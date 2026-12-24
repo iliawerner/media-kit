@@ -16,13 +16,14 @@
     </section>`;
   stage.innerHTML = `
     <h1 class="brand" aria-label="Design Lovers" tabindex="0">
+      <img class="first-frame" src="still.webp" fetchpriority="high" draggable="false" alt="">
       <canvas class="gems" aria-hidden="true"></canvas>
       <span class="eye" aria-hidden="true"><img alt="" src="eye.webp" draggable="false"><canvas></canvas></span>
     </h1>
     ${collection(0)}${collection(1)}`;
   const logo = stage.querySelector('.brand');
   const entries = [...stage.querySelectorAll('.entry')];
-  let view = 'center', unlock, delay, exit, pointerStart;
+  let view = 'center', unlock, delay, exit, pointerStart, swiped = false;
 
   // The resting posters and the open poster have different hit regions.
   // Never use :hover to drive the track: the moving edge can cross a still pointer.
@@ -82,6 +83,7 @@
     show(e.target.closest('.entry')?.dataset.side || 'center', true);
   }, true);
   stage.addEventListener('click', e => {
+    if (swiped && e.detail) { e.preventDefault(); e.stopPropagation(); return; }
     const panel = e.target.closest('.entry');
     if (panel && panel.dataset.side !== view) {
       e.preventDefault();
@@ -89,6 +91,7 @@
     } else if (!panel && !logo.classList.contains('grip')) reset();
   }, true);
   stage.addEventListener('pointerdown', e => {
+    swiped = false;
     pointerStart = null;
     if (e.pointerType === 'touch' && !e.target.closest('.clip,.brand')) {
       pointerStart = { x:e.clientX, y:e.clientY };
@@ -100,6 +103,7 @@
     pointerStart = null;
     const [travel, cross] = portrait.matches ? [dy,dx] : [dx,dy];
     if (Math.abs(travel) < Math.max(46, Math.abs(cross)*1.3)) return;
+    swiped = true;
     show(view === 'center' ? names[travel > 0 ? 0 : 1] : 'center');
   });
   document.addEventListener('keydown', e => {

@@ -21,28 +21,32 @@ main{
 .eye canvas{visibility:hidden}
 .brand.loaded .eye,.brand.live .eye canvas{visibility:visible}
 .brand.live .eye img{visibility:hidden}
+.first-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand.loaded .first-frame{visibility:hidden}
+.brand:focus-visible{outline:none}
+.brand:focus-visible .eye{outline:2px solid var(--ink);outline-offset:6px;border-radius:50%}
 .brand.hot{cursor:grab}.brand.grip{cursor:grabbing}
 main:not([data-view=center]) .brand{--size:.64;opacity:.34;cursor:pointer}
 main[data-view=studio] .brand{--x:45.5vw}
 main[data-view=kit] .brand{--x:-45.5vw}
 .entry{
   width:var(--panel);container-type:inline-size;
-  --size:.73;opacity:.44;cursor:pointer;
+  --size:.73;--y:5.3%;opacity:.44;cursor:pointer;
   --x:calc((var(--park) + 36.5%)*var(--dir));
 }
-.studio{--dir:-1}.kit{--dir:1}
+.studio{--dir:-1;--link:#c4fa8d}.kit{--dir:1;--link:#c6c2ff}
 main:not([data-view=center]) .entry:not(.current){
   --x:calc((53vw + 36.5%)*var(--dir));opacity:0;pointer-events:none;
 }
 .entry.current{
-  --x:calc(8vw*var(--dir));--size:1;z-index:2;opacity:1;cursor:default;
+  --y:0px;--x:calc(8vw*var(--dir));--size:1;z-index:2;opacity:1;cursor:default;
 }
 .entry:not(.ready) a{pointer-events:none}
 .destination{position:relative;padding-top:13.1cqw}
 h2{
   font:400 27.2cqw/.98 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:-.015em;
   color:var(--ink);white-space:nowrap;text-transform:uppercase;
-  transform:skew(-7deg);
+  transform:skew(-7deg);transition:color .32s,letter-spacing .48s var(--settle);
 }
 .kit h2{font-size:23.4cqw}
 .kit .destination{padding-top:13.6cqw}
@@ -53,40 +57,60 @@ h2{
   transition:opacity .18s,transform .45s var(--settle);
 }
 .current p{opacity:1;transform:none;transition-delay:.21s;transition-duration:.44s}
+
+.destination:focus-visible h2{color:var(--link)}
+@media(hover:hover) and (pointer:fine) {
+  .ready .destination:hover h2{color:var(--link);letter-spacing:0}
+}
+/* A shared baseline lets a playing frame borrow space from its neighbours. */
 .examples{
-  position:absolute;inset:0 4% auto;display:flex;gap:.58cqw;
+  position:absolute;inset:0 4% auto;display:flex;gap:.58cqw;height:12.7cqw;
   pointer-events:none;align-items:flex-end;
 }
-.studio .examples{inset-inline:6%}
-.mount{flex:1 1 0;min-width:0;position:relative}
+.studio .examples{inset-inline:6%;height:12.13cqw}
+.mount{
+  flex:1 1 0;min-width:0;position:relative;
+  transition:flex-grow .52s var(--settle);
+}
 .clip{
   pointer-events:auto;border-radius:1.5px;background:#282936;
-  transform:translate3d(0,var(--rise,0),0);
-  transition:transform .52s var(--settle),opacity .4s var(--settle);
+  transition:transform .5s var(--settle),opacity .4s var(--settle);
 }
-.entry:not(.current) .clip{--rise:7%}
-.mount:first-child .clip{transform-origin:14% 60%}
-.mount:last-child .clip{transform-origin:86% 60%}
-.mount:has(.is-previewing){z-index:4}
-.examples:has(.is-previewing) .clip:not(.is-previewing){opacity:.44}
-.mount:has(~ .mount .is-previewing) .clip{transform:translateX(-6%)}
-.mount:has(.is-previewing) ~ .mount .clip{transform:translateX(6%)}
-.clip.is-previewing{transform:translateY(-11%) scale(1.64);transition-duration:.43s}
+.mount:has(.is-previewing){flex-grow:2.25;z-index:4}
+.examples:has(.is-previewing) .clip:not(.is-previewing){opacity:.63}
 @media(max-aspect-ratio:1/1){
-  main{--panel:min(92vw,78svh);--mark:min(99vw,80svh)}
-  .entry{--x:0px;--y:calc(var(--dir)*34svh + 4%);--size:.76;opacity:.48}
+  main{--panel:min(94vw,69svh);--mark:min(99vw,80svh)}
+  .entry{--x:0px;--y:calc(var(--dir)*34svh + 6%);--size:.76;opacity:.44}
   main:not([data-view=center]) .entry:not(.current){--x:0px;--y:calc(var(--dir)*(54svh + 50%))}
   .entry.current{--x:0px;--y:calc(7svh*var(--dir))}
   main[data-view=studio] .brand{--x:0px;--y:42svh}
   main[data-view=kit] .brand{--x:0px;--y:-42svh}
   main:not([data-view=center]) .brand{--size:.54}
-  .entry p{font-size:clamp(14px,3.4cqw,20px);margin-top:3.5cqw}
-  .clip.is-previewing{transform:translateY(-17%) scale(1.85)}
+  .entry p{font-size:clamp(14px,3.6cqw,20px);margin-top:3.5cqw}
+  .studio h2{font-size:31cqw}
+  .kit h2{font-size:24.5cqw}
+  .entry .destination{padding-top:13.6cqw;transition:padding-top .68s var(--glide)}
+  .entry.current .destination{padding-top:54.1cqw}
+  .entry .examples{display:block;inset-inline:4%}
+  .mount{
+    position:absolute;top:0;left:0;width:24.1%;
+    transition:width .68s var(--glide),left .68s var(--glide),top .68s var(--glide);
+  }
+  .mount:nth-child(2){left:25.3%}
+  .mount:nth-child(3){left:50.6%}
+  .mount:nth-child(4){left:75.9%}
+  .current .mount{width:49.4%;left:0}
+  .current .mount:nth-child(even){left:50.6%}
+  .current .mount:nth-child(n+3){top:26.7cqw}
+  .clip{transform-origin:17% 82%}
+  .mount:nth-child(even) .clip{transform-origin:83% 82%}
+  .clip.is-previewing{transform:scale(1.31)}
 }
 @media(max-height:480px) and (min-aspect-ratio:1/1){
   .entry p{font-size:clamp(11px,3.2cqw,16px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand,.entry,.clip,.entry p{transition:none}
+  .entry .mount,.brand,.entry,.clip,.entry p,.entry .destination{transition:none}
+  .mount:has(.is-previewing){flex-grow:1}
   .clip.is-previewing{transform:none}
 }

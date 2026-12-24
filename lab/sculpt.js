@@ -2,7 +2,7 @@
 'use strict';
 // The original Studio spring system and materials use a 592 x 352 stage.
 // Mesh heights use a small reference buffer. Color is always sampled from
-// the individual, full-resolution scans, even on the software renderer.
+// the full-resolution letter textures, even on the software renderer.
 const W=592,H=352,X0=-11,Y0=-27.5,SW=836,SH=471,P=1.455,EYE=7;
 const {min,max,sqrt,hypot,abs,cos,sin,exp,floor,ceil}=Math;
 const clamp=(a,b,c)=>a<b?b:a>c?c:a;
@@ -649,12 +649,6 @@ function install() {
     wake();
   });
 }
-atlas.decode().then(install,()=>{
-  const fallback=new Image();
-  fallback.src='/assets/production/gothic-bb749f5812.webp';
-  fallback.alt='Design Lovers';
-  fallback.style.width='100%';
-  mark.replaceChildren(fallback);
-});
+atlas.decode().then(install,()=>mark.classList.add("static"));
 
 })();
