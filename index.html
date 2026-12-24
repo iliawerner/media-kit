@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%231a1b26'/%3E%3Cpath d='M8 12h9l5 5v14l-5 5H8zM28 12v24h12' fill='none' stroke='%23b9ee82' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/production/jetbrains-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/production/mono-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio.css">
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script defer src="/assets/lettering.js"></script>
@@ -26,18 +27,68 @@
 <main id="home">
   <h1 class="wordmark"><span tabindex="0"><span class="living-type"><img src="/assets/production/gothic-bb749f5812.webp" width="836" height="471" fetchpriority="high" alt="Design Lovers" draggable="false"><canvas width="592" height="352" aria-hidden="true"></canvas></span></span></h1>
   <nav class="choices" aria-label="Sections">
-    <a href="/studio" class="choice">
-      <span class="visual"><img src="/assets/production/fm1.webp" width="1088" height="612" alt=""><video src="/assets/production/fm1-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>
-      <strong>Studio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></strong>
-      <span class="summary">The motion design studio behind the Design Lovers YouTube channel.</span>
-    </a>
-    <a href="/media-kit" class="choice">
-      <span class="visual"><img src="/assets/play-key.webp" width="1088" height="612" alt=""></span>
-      <strong>Media Kit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></strong>
-      <span class="summary">Audience insights and contacts for partnerships with Design Lovers on YouTube.</span>
-    </a>
+    <div class="hand">
+      <div class="deck" role="group" aria-label="Studio videos">
+        <a class="card" href="/assets/production/busicom.mp4" aria-label="Play Busicom 141-PF, 3D, 20s" aria-haspopup="dialog"
+           data-loop="/assets/production/busicom-loop.mp4" data-title="Busicom 141-PF" data-short="Busicom 141-PF" data-meta="3D · 20s" draggable="false">
+          <img src="/assets/production/busicom.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="/assets/production/japan.mp4" aria-label="Play Faces of Japanese Design, 2D, 21s" aria-haspopup="dialog"
+           data-loop="/assets/production/japan-loop.mp4" data-title="Faces of Japanese Design" data-short="Faces of Japan" data-meta="2D · 21s" draggable="false">
+          <img src="/assets/production/japan.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="/assets/production/winamp.mp4" aria-label="Play Winamp, 2D, 42s" aria-haspopup="dialog"
+           data-loop="/assets/production/winamp-loop.mp4" data-title="Winamp" data-short="Winamp" data-meta="2D · 42s" draggable="false">
+          <img src="/assets/production/winamp-window.jpg" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="/assets/production/fm1.mp4" aria-label="Play M-VAVE FM-1, 3D, 30s" aria-haspopup="dialog"
+           data-loop="/assets/production/fm1-loop.mp4" data-title="M-VAVE FM-1" data-short="M-VAVE FM-1" data-meta="3D · 30s" draggable="false">
+          <img src="/assets/production/fm1.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+      </div>
+      <a href="/studio" class="choice">
+        <strong>Studio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></strong>
+        <span class="summary">The motion design studio behind the Design Lovers YouTube channel.</span>
+      <span class="detail" aria-hidden="true"><span></span><b></b></span>
+      </a>
+    </div>
+    <div class="hand">
+      <div class="deck" role="group" aria-label="Media Kit videos">
+        <a class="card" href="https://www.youtube.com/watch?v=4rD3lHLu8Bk" aria-label="Watch The Hidden Cost of “Clean” Design on YouTube, 616K views" target="_blank" rel="noopener noreferrer"
+           data-loop="/assets/clips/clean.mp4" data-title="The Hidden Cost of “Clean” Design" data-short="“Clean” Design" data-meta="616K views" draggable="false">
+          <img src="/assets/clips/clean.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=H-gJZcHuy8o" aria-label="Watch I Revived “Obsolete” Technology to Prove Good Products Are Bad for the Economy on YouTube, 322K views" target="_blank" rel="noopener noreferrer"
+           data-loop="/assets/clips/obsolete.mp4" data-title="I Revived “Obsolete” Technology to Prove Good Products Are Bad for the Economy" data-short="“Obsolete” Tech" data-meta="322K views" draggable="false">
+          <img src="/assets/clips/obsolete.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=YElVQqNwrJ4" aria-label="Watch Apple Design: The twenty pixels that changed design forever on YouTube, 324K views" target="_blank" rel="noopener noreferrer"
+           data-loop="/assets/clips/pixels.mp4" data-title="Apple Design: The twenty pixels that changed design forever" data-short="Twenty Pixels" data-meta="324K views" draggable="false">
+          <img src="/assets/clips/pixels.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=FCqm6jN3XQw" aria-label="Watch Apple Design: Liquid Glass Is Finally Usable (iOS 27) on YouTube, 312K views" target="_blank" rel="noopener noreferrer"
+           data-loop="/assets/clips/glass.mp4" data-title="Apple Design: Liquid Glass Is Finally Usable (iOS 27)" data-short="Liquid Glass" data-meta="312K views" draggable="false">
+          <img src="/assets/clips/glass.webp" width="576" height="324" alt="" draggable="false">
+        </a>
+      </div>
+      <a href="/media-kit" class="choice">
+        <strong>Media Kit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></strong>
+        <span class="summary">Audience insights and contacts for partnerships with Design Lovers on YouTube.</span>
+      <span class="detail" aria-hidden="true"><span></span><b></b></span>
+      </a>
+    </div>
   </nav>
 </main>
+<dialog id="watch" aria-labelledby="filmName">
+  <div class="toolbar">
+    <strong id="filmName"></strong>
+    <button id="close" type="button" autofocus>Close <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 16 16M2 16 16 2"/></svg></button>
+  </div>
+  <video playsinline controls preload="none" aria-labelledby="filmName"></video>
+  <p class="problem" hidden><a>Open the MP4</a></p>
+  <p class="credit" hidden>Original score made with the <a href="https://github.com/juanjiant-bit/JIANT" target="_blank" rel="noopener noreferrer">JIANT FM</a> emulator by Juan Ignacio Antonucci and contributors. <a href="https://freesound.org/people/InspectorJ/sounds/456440/" target="_blank" rel="noopener noreferrer">Robin whistle</a> by InspectorJ (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), edited, retimed and transposed.</p>
+</dialog>
+<script src="/assets/card-surface.js"></script>
 <script src="/assets/home.js"></script>
 </body>
 </html>

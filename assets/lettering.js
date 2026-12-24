@@ -357,13 +357,14 @@ const n=max(1,ceil(ms/7)),dt=ms/(n*1000);let active=false;
 const on=this.on;
 for(const b of this.bodies){
 const s=b.state,isEye=b.id===EYE,drag=this.drag===b.id;
-const vx=this.mx-b.x,vy=this.my-b.y, dist=sqrt(vx*vx+vy*vy+1);
+const gaze=isEye&&!drag&&this.cardLook;
+const vx=(gaze?gaze.x:this.mx)-b.x,vy=(gaze?gaze.y:this.my)-b.y, dist=sqrt(vx*vx+vy*vy+1);
 const focus=on?exp(-.91*(sq(vx/(b.rx+36))+sq(vy/(b.ry+31)))):0;
 const reach=clamp((focus-.004)*1.09,0,1);
 const light=on?clamp(1-dist/351,0,1):0;
 const near=on?clamp(1-dist/185,0,1):0;
-const gx=on?vx/sqrt(vx*vx+vy*vy+sq(isEye?54:b.rx+15)):0;
-const gy=on?vy/sqrt(vx*vx+vy*vy+sq(isEye?54:b.ry+18)):0;
+const gx=(on||gaze)?vx/sqrt(vx*vx+vy*vy+sq(isEye?54:b.rx+15)):0;
+const gy=(on||gaze)?vy/sqrt(vx*vx+vy*vy+sq(isEye?54:b.ry+18)):0;
 const friction=drag ? 0.88:.54-.095*b.soft, w=(drag?29:19.8)/sqrt(b.mass);
 const tx=drag?clamp(vx-b.grabX,-31,31):0,ty=drag?clamp(vy-b.grabY,-28,28):0;
 const weight=drag ? .35-.23*b.soft:0;
@@ -433,7 +434,7 @@ function reset(){
 cancelAnimationFrame(raf);raf=0;prev=0;id=null;lastPointer=null;
 clearTimeout(keyTimer);
 if(!ready)return;
-scene.rest();for(const b of scene.bodies){b.state.fill(0);b.hold=b.boost=0}
+scene.cardLook=null;scene.rest();for(const b of scene.bodies){b.state.fill(0);b.hold=b.boost=0}
 mark.classList.remove('active','grip','hot');
 }
 function wake(){
@@ -448,7 +449,7 @@ if(scrolled&&lastPointer){scrolled=false;point(lastPointer.x,lastPointer.y,t,fal
 const ms=prev?Math.min(46,Math.max(.01,t-prev)):16.667;
 prev=t;
 const run=scene.animate(ms);
-if(!scene.on&&!run){mark.classList.remove('active');prev=0;return}
+if(!scene.on&&!scene.cardLook&&!run){mark.classList.remove('active');prev=0;return}
 scene.draw();ctx.putImageData(buffer,0,0);mark.classList.add('active');
 if(run)wake();else prev=0;
 }
@@ -500,6 +501,12 @@ e.preventDefault();scrolled=false;
 scene.move(54,214,performance.now(),true);
 clearTimeout(keyTimer);keyTimer=setTimeout(leave,240);wake()
 }
+window.addEventListener('designlovers:look',({detail})=>{
+if(!ready)return;
+const r=mark.getBoundingClientRect();
+scene.cardLook=detail&&r.width&&r.height?{x:(detail.x-r.left)*W/r.width,y:(detail.y-r.top)*H/r.height}:null;
+wake();
+});
 slot.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('pointermove',e=>track(e),{passive:true});
 mark.addEventListener('pointerdown',e=>{swallow=false;track(e,true)},{passive:true});
