@@ -1,7 +1,7 @@
 .home{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .home .stage{min-height:100vh;min-height:100svh;overflow:clip;display:grid;place-items:center}
 .home main{
-  position:relative;width:min(100vw,180svh,1960px);height:min(100svh,83vw,1290px);
+  position:relative;width:min(100vw,149svh,1860px);height:min(100svh,83vw,1290px);
   padding:0;max-width:none;container-type:size;isolation:isolate;
 }
 .hub{
@@ -76,14 +76,14 @@
 .gallery .card.selected::before{content:"";position:absolute;inset:0;transform:rotate(calc(var(--turn)*1deg));pointer-events:auto}
 .gallery.enhanced .card{z-index:2}
 .card.selected .detail{opacity:1;transition:opacity .2s .14s}
-.still-1{--x:29.5;--y:14.9;--w:17;--turn:-12}
+.still-1{--x:30.3;--y:14.6;--w:17;--turn:-12}
 .still-2{--x:13.4;--y:36.2;--w:21;--turn:9}
 .still-3{--x:12.7;--y:68.4;--w:17.8;--turn:-10}
-.still-4{--x:31.8;--y:85;--w:18;--turn:8}
+.still-4{--x:32.2;--y:85.5;--w:18;--turn:8}
 .still-5{--x:68.3;--y:14.2;--w:16.4;--turn:9}
-.still-6{--x:86.2;--y:32.3;--w:19.6;--turn:14}
+.still-6{--x:86.0;--y:33.4;--w:19.6;--turn:14}
 .still-7{--x:86.5;--y:64.5;--w:20;--turn:-9}
-.still-8{--x:68.4;--y:85.3;--w:17;--turn:-6}
+.still-8{--x:68.1;--y:85.7;--w:17;--turn:-6}
 @media(max-aspect-ratio:6/5){
  .home main{width:min(100vw,105svh,1160px);height:min(100svh,197vw,1610px)}
  .hub{width:min(74cqw,39cqh);gap:min(4.6cqw,2.65cqh)}
@@ -101,13 +101,13 @@
  .home main{width:min(100vw,900px);height:min(100svh,223vw,1700px)}
  .hub{width:min(78cqw,38cqh);gap:2.85cqh}
  .keys{width:96%}
- .still-1{--x:31;--y:8.8;--w:18;--turn:-9}
- .still-2{--x:22.7;--y:22.8;--w:19;--turn:7}
- .still-3{--x:74;--y:11.8;--w:18.1;--turn:12}
+ .still-1{--x:30.6;--y:8.8;--w:17.35;--turn:-9}
+ .still-2{--x:23.3;--y:22.8;--w:17.8;--turn:7}
+ .still-3{--x:73.5;--y:11.8;--w:17.65;--turn:12}
  .still-4{--x:66;--y:24.6;--w:16.4;--turn:-7}
  .still-5{--x:24;--y:76;--w:17;--turn:9}
- .still-6{--x:32.5;--y:90;--w:18.4;--turn:-8}
- .still-7{--x:72;--y:76.8;--w:18.3;--turn:-10}
+ .still-6{--x:32.5;--y:90;--w:18;--turn:-8}
+ .still-7{--x:72.7;--y:76.8;--w:18;--turn:-10}
  .still-8{--x:76;--y:90;--w:16;--turn:7}
  .gallery .card{width:calc(var(--w)*1cqh)}
 }

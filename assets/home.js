@@ -194,10 +194,12 @@ function draw(now){
       destX=ratio>1.4?.5:destX;
       destY=ratio*(c.group===0?.16:.84);
     }else if(c.i%4===0||c.i%4===3){
-      destX+=c.group?.025:-.025;
+      destX+=c.group ? .018 : -.018;
+      const inset=Math.max(.311*reach+.012,.13*ratio);
+      destY=c.i%4===0 ? inset : ratio-inset;
     }
     const x=c.x+(destX-c.x)*t;
-    const y=c.y+(destY-c.y)*t-.007*g;
+    const y=c.y+(destY-c.y)*t+(c.y>ratio*.5 ? .004 : -.004)*g;
     const z=.23*t+.08*g-.032*c.dim;
     const size=c.size+(reach*(1-.23/1.55)-c.size)*t;
     const rx=rad*((c.i%2?4:-4)*(1-t)-c.ty*8*t);
