@@ -30,6 +30,13 @@
   function show(next, keyboard = false) {
     clearTimeout(exit);
     if (next === view) return;
+    // A mouse transition can park a link that was previously selected with Tab.
+    // Release it so Enter cannot follow the now-hidden destination.
+    const focused = document.activeElement;
+    const owner = focused?.closest(".entry");
+    if (!keyboard && ((owner && owner.dataset.side !== next) || (focused === logo && next !== "center"))) {
+      focused.blur();
+    }
     clearTimeout(unlock);
     clearTimeout(delay); delay = 0;
     view = stage.dataset.view = next;
