@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Design Lovers · Варианты главной</title>
+<link rel="icon" href="/assets/production/gothic-bb749f5812.webp">
+<link rel="stylesheet" href="core.css">
+<style>
+  :root{--bg:#101115;--ink:#f4f4f6}
+  body{width:min(94%,2050px);margin:auto;padding-block:clamp(18px,2.4vw,46px)}
+  header,nav,a, .selector{display:flex;align-items:center;justify-content:space-between}
+  header{gap:15px;flex-wrap:wrap;margin-bottom:clamp(20px,2.25vw,45px)}
+  h1{font:700 clamp(21px,2.4vw,40px)/1.1 Arial,sans-serif;letter-spacing:-.065em}
+  h1 span{color:#93949e;font-weight:400}
+  .selector{background:#212229;padding:4px;border-radius:24px;gap:2px}
+  button{border-radius:22px;font-size:14px;padding:9px 17px;letter-spacing:-.02em}
+  button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2vw,42px) 1.45vw}
+  a{display:block;text-decoration:none}
+  figure{position:relative;aspect-ratio:1440/900;width:100%;overflow:hidden;border-radius:7px;box-shadow:0 0 0 1px #ffffff17;background:#212229}
+  iframe{position:absolute;inset:0;border:none;transform-origin:left top;pointer-events:none}
+  .name{display:flex;align-items:center;gap:.8em;font:500 clamp(16px,1.24vw,27px)/1.1 Arial,sans-serif;letter-spacing:-.036em;padding-top:.75em}
+  .name span{font:400 .8em/1 var(--mono);color:#a9abba}
+  a:hover .name,a:hover span{color:#b9ee82}
+  body.mobile figure{aspect-ratio:390/844;border-radius:16px}
+  body.mobile main{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body.mobile .name{font-size:clamp(13px,1.02vw,23px);gap:.55em}
+  @media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.5vw}body.mobile main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:620px){body{width:91%}main{grid-template-columns:1fr}body.mobile main{grid-template-columns:repeat(2,minmax(0,1fr))}h1 span{display:block}button{padding:8px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Design Lovers <span>Варианты главной</span></h1>
+<div class="selector" role="group" aria-label="Размер экрана">
+<button aria-pressed="true">Компьютер</button>
+<button aria-pressed="false">Телефон</button>
+</div>
+</header>
+<main></main>
+<script>
+const main=document.querySelector('main'),switcher=[...document.querySelectorAll('button')];
+const variants=['type','paper','roles','edit','product','projector'];
+const titles=['Живая типографика','Два документа','Две роли','Монтажный стол','Один продукт','Глаз-кинопроектор'];
+main.innerHTML=variants.map((path,i)=>`<a href="/lab/${path}"><figure><iframe src="/lab/${path}" title="${titles[i]}" tabindex="-1" inert aria-hidden="true"></iframe></figure><div class="name"><span>0${i+1}</span>${titles[i]}</div></a>`).join('');
+const previews=[...document.querySelectorAll('iframe')];
+function resize(){
+ const mobile=document.body.classList.contains('mobile');
+ const [w,h]=mobile?[390,844]:[1440,900];
+ for(const f of previews){
+   f.width=w;f.height=h;
+   f.style.transform='scale('+f.parentElement.getBoundingClientRect().width/w+')';
+ }
+}
+function select(i){
+ document.body.classList.toggle('mobile',!!i);
+ switcher.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ resize();
+}
+switcher.forEach((b,i)=>b.onclick=()=>select(i));
+select(location.hash==='#mobile'?1:0);
+new ResizeObserver(resize).observe(main);
+document.addEventListener('keydown',e=>{if(/^[1-6]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey)location.href='/lab/'+variants[e.key-1]});
+</script>
+</body>
+</html>

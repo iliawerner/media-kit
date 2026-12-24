@@ -1,0 +1,73 @@
+@font-face{font-family:Anton;src:url(Anton-Regular.woff2) format('woff2');font-display:swap}
+:root{--bg:#191a26;--ink:#eeeef7;--spring:cubic-bezier(.2,.95,.22,1.16)}
+main{
+  min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:2.7vw 2.8vw 2.7vw 1.6vw;gap:2vw;isolation:isolate;overflow:hidden;
+}
+.brand{width:min(44vw,88svh);filter:drop-shadow(0 2.1vw 1.7vw #08081766)}
+.type{width:min(48vw,85svh);container-type:inline-size}
+.entry{position:relative;text-align:center;height:51cqw;isolation:isolate;--tint:#c4fa8d;--ink:#ecedfa}
+.entry+.entry{--tint:#c6c2ff;--ink:#ecedfa}
+.destination{padding-top:13cqw;position:relative}
+h2{
+  font:400 27.2cqw/.98 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:-.015em;
+  color:var(--ink);white-space:nowrap;text-transform:uppercase;
+  transform:skew(-7deg);transition:color .36s,letter-spacing .58s var(--spring);
+}
+.entry+.entry h2{font-size:23.4cqw}
+h2 span{display:inline-block;transition:transform .55s var(--spring);transition-delay:calc(var(--n)*19ms)}
+p{font:400 clamp(15px,2.7cqw,24px)/1.25 var(--mono);letter-spacing:-.055em;max-width:31ch;color:#c4c5d7;text-wrap:balance;margin:1.85cqw auto 0}
+.examples{position:absolute;inset:0 0 auto;height:16cqw;pointer-events:none;perspective:105cqw}
+.mount{position:absolute;left:calc(2% + var(--i)*24%);width:24%;height:100%;pointer-events:none;
+  --rx:-12deg;--ry:7deg;--r:-15deg;--x:-2%;--y:64%;--to:-7deg;--lift:7%;
+  transform-style:preserve-3d;
+}
+.mount:nth-child(2){--x:3%;--y:28%;--r:-6deg;--ry:5deg;--to:-2deg;--lift:-8%;--rx:9deg}
+.mount:nth-child(3){--x:4%;--y:25%;--r:9deg;--ry:-8deg;--to:3deg;--lift:-8%}
+.mount:nth-child(4){--x:0%;--y:63%;--r:16deg;--ry:-11deg;--to:8deg;--lift:7%;--rx:8deg}
+.entry+.entry .mount:nth-child(1){--x:-5%;--y:39%;--r:-11deg}
+.entry+.entry .mount:nth-child(2){--x:-4%;--y:26%;--r:6deg}
+.entry+.entry .mount:nth-child(3){--x:6%;--y:22%;--r:-4deg}
+.entry+.entry .mount:nth-child(4){--x:1%;--y:50%;--r:12deg}
+.clip{
+  width:94%;margin:auto;pointer-events:auto;backface-visibility:hidden;background:#2b2e40;
+  transform:translate(var(--x),var(--y)) rotateZ(var(--r)) rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow:0 1px 0 #dcddecba,0 3px 0 #636675,0 .75cqw .8cqw #0909184d,0 1.6cqw 2.8cqw #07091b55;
+  border-radius:4% / 7%;transition:transform .58s var(--spring),box-shadow .42s;transition-delay:calc(var(--i)*.022s);
+}
+.clip::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff50;border-radius:inherit;background:linear-gradient(120deg,#fff0 28%,#ffffff26 49%,#fff0 67%);background-position:var(--light,90%) 50%;background-size:230% 100%;transition:background-position .24s}
+.entry:is(:focus-within,:has(.is-previewing)) .clip{transform:translateY(var(--lift)) rotate(var(--to))}
+.entry:is(:focus-within,:has(.is-previewing)) h2{color:var(--tint);letter-spacing:.003em}
+@media(hover:hover){
+  .entry:hover .clip{transform:translateY(var(--lift)) rotate(var(--to))}
+  .entry:hover h2{color:var(--tint);letter-spacing:.003em}
+  .entry:hover h2 span{transform:translateY(2%)}
+  .entry:hover .mount{pointer-events:auto}
+}
+.entry:has(.is-previewing){z-index:5}
+.mount:has(.is-previewing){z-index:8}
+.entry .mount .clip.is-previewing{
+  transform:translate3d(0,16%,10cqw) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(1.54);
+  transition:transform .38s cubic-bezier(.2,.84,.16,1),box-shadow .36s;
+  box-shadow:0 1px 1px white,0 2px 0 #7c7f97,0 1.4cqw 1.6cqw #09091852,0 3cqw 3.6cqw #07091b80;
+}
+.mount:first-child .clip{transform-origin:27% 50%}
+.mount:last-child .clip{transform-origin:74% 50%}
+@media(max-aspect-ratio:11/10),(max-width:740px){
+  main{flex-direction:column;gap:clamp(24px,5svh,60px);padding:4svh 0}
+  .brand{width:min(78vw,41svh)}
+  .type{width:min(88vw,58svh)}
+  .entry{height:56cqw}
+  .entry+.entry{height:50cqw}
+  p{font-size:clamp(14px,3.28cqw,19px);margin-top:2.5cqw}
+}
+@media(max-height:510px) and (min-aspect-ratio:3/2){
+  main{flex-direction:row;gap:2vw}
+  .type{width:48vw}
+  .brand{width:42vw}
+  .entry{height:54cqw}
+  p{font-size:clamp(12px,3.4cqw,16px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .entry .mount .clip,.entry .mount .clip.is-previewing{transform:translateY(2%)}
+}

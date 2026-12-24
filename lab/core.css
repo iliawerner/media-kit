@@ -1,0 +1,28 @@
+@font-face{font-family:Mono;src:url(/assets/production/jetbrains-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(/assets/production/mono-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--mono:Mono,monospace;--bg:#1a1b26;--ink:#dbe1fb;--soft:#bdc3d7;--accent:#beff80}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;font:inherit;padding:0;background:transparent;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.destination,.clip{display:block}
+.wordmark{position:relative;width:100%;aspect-ratio:592/352;line-height:1;pointer-events:auto;user-select:none}
+.wordmark>span,.living-type{display:block;position:absolute;inset:0}
+.living-type{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.living-type img,.living-type canvas{display:block;position:absolute;pointer-events:none}
+.living-type img{left:1.27705%;top:5.3694%;width:97.055%;height:auto}
+.living-type canvas{inset:0;width:100%;height:100%;visibility:hidden}
+.living-type.active canvas{visibility:visible}
+.living-type.active img{visibility:hidden}
+.living-type.hot{cursor:grab}.living-type.grip{cursor:grabbing}
+.clip{position:relative;aspect-ratio:16/9;overflow:hidden;user-select:none;isolation:isolate}
+.clip>img,.clip>video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.clip>video{opacity:0;transition:opacity .2s}
+.clip.playing>video{opacity:1}
+#watch{--ink:#eff1ff;--soft:#b7bdcf;--accent:#beff80;margin:auto;font:400 clamp(14px,1.2vw,19px)/1.35 var(--mono);color:var(--ink)}
+#watch a{text-decoration:underline}
+#watch button:hover{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}

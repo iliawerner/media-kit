@@ -1,0 +1,173 @@
+/* The picture gate is attached to the moving mark. The two leaders are
+   drawn behind it, sized from the actual ends of the perforated strips. */
+html { background:#0d0c11 }
+body {
+  color:#f6f2eb;
+  background:radial-gradient(ellipse at 49% 30%,#373344 0%,#26242e 30%,#17161d 60%,#0c0b10 99%);
+  overflow-x:clip;
+}
+main {
+  display:grid; place-items:center;
+  min-height:100vh; min-height:100svh;
+  position:relative; isolation:isolate; overflow:hidden;
+}
+main::after {
+  content:""; position:absolute; z-index:11; inset:0;
+  pointer-events:none; opacity:.09; mix-blend-mode:screen;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='182' height='182'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23f)' opacity='.65' d='M0 0h182v182H0z'/%3E%3C/svg%3E");
+}
+.cinema {
+  position:relative; width:min(100vw, 156svh); aspect-ratio: 100/64;
+  container-type:inline-size;
+}
+.leader {
+  position:absolute; pointer-events:none; top:0; left:0; overflow:visible;
+  width:100%; height:100%; z-index:0; filter:drop-shadow(0 17px 14px #0007);
+}
+.lens {
+  position:absolute; z-index:2; width:44%; top:1.45%; left:28%;
+  transform-origin:25% 76.6%; transition:transform .65s cubic-bezier(.2,.86,.2,1);
+  filter:drop-shadow(.2cqw .65cqw .4cqw #0007) drop-shadow(0 1.4cqw 1cqw #0004);
+}
+.ball,.socket {
+  position:absolute; pointer-events:none; left:24.32%; top:76.65%;
+  width:18.55%; height:32.8%; border-radius:50%;
+  translate:-50% -50%; opacity:0;
+}
+.socket {background:radial-gradient(#07070a 48%,#100e12 62%,#c9977f 96%); z-index:-1}
+.ball {filter:drop-shadow(0 .6cqw .45cqw #0806079e)}
+.popped .ball,.popped .socket {opacity:1}
+.popped .living-type {mask-image:radial-gradient(ellipse 9.43% 16.5% at 24.32% 76.65%, transparent 98%,black 100%)}
+.reel {
+  --edge:#f3a258; --tip:#ff814d; --film:#221815; --cast:#99451b;
+  --stock:#ffe8bd;
+  position:absolute; left:6%; top:45%; width:88%; height:22.8%;
+  padding:2.18cqw 1.25cqw 2.55cqw;
+  display:flex; align-items:center; gap:.44cqw;
+  z-index:3;
+  transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--roll,-3.1deg));
+  touch-action:pan-y; cursor:grab; user-select:none;
+  -webkit-user-select:none;
+  filter:drop-shadow(0 .2cqw .2cqw #06050785) drop-shadow(.45cqw 1.45cqw 1cqw #06050799);
+}
+.reel-b {
+  --edge:#96d9fc; --tip:#45bbff; --film:#151d29; --cast:#183e6d; --stock:#c9e8ff;
+  --roll:1.65deg; top:72.2%; left:6.4%; flex-direction:row-reverse;
+}
+.reel.pulling,.reel.pulling * {cursor:grabbing}
+.pin {
+  position:absolute; top:50%; left:0; width:0; height:0;
+}
+.reel-b .pin {left:100%}
+.stock,.reel::after,.stock::before,.stock::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.stock {
+  z-index:-1;
+  background:linear-gradient(94deg,var(--cast),var(--film) 9%,#100f12 63%,var(--film) 94%,var(--cast) 105%);
+  box-shadow:inset 0 .09cqw .05cqw #fffeeca6, inset 0 -.1cqw 0 #ffffff38;
+  border-radius:.12cqw;
+  mask:
+    repeating-linear-gradient(90deg,#000 0 .47cqw, transparent .47cqw 1.27cqw,#000 1.27cqw 1.76cqw) left top / 100% 100%,
+    linear-gradient(#000 0 .36cqw,transparent .36cqw 1.42cqw,#000 1.42cqw calc(100% - 1.42cqw),transparent calc(100% - 1.42cqw) calc(100% - .36cqw),#000 calc(100% - .36cqw));
+}
+.stock::before {background:linear-gradient(86deg,#ffc88124,transparent 28%,#fff1 55%,transparent 70%)}
+.stock::after {
+  opacity:.68;
+  background:linear-gradient(97deg,#0006,transparent 5%,#fff2 12%,transparent 19%,transparent 93%,#0006 96%,#fff4);
+}
+.reel::after {
+  mix-blend-mode:screen;
+  background:linear-gradient(99deg,transparent 0%,#fff5 8%,#ffe4bf22 10%,transparent 16%,#e6d7ff12 45%,transparent 60%,#fff2 85%,transparent 91%);
+  opacity:.67;
+  transition:transform .5s ease,opacity .35s;
+}
+.reel-b::after {transform:scaleX(-1)}
+.reel:is(:hover,:focus-within)::after {opacity:.24}
+.reel .destination {
+  display:flex; position:relative; flex-direction:column;
+  padding:.3cqw 1.52cqw; align-items:start; justify-content:center;
+  height:100%; flex:1 1 0; min-width:0;
+  color:var(--stock); text-decoration:none;
+  transition:color .38s ease;
+}
+.reel .destination h2 {
+  font-family:'Helvetica Neue',Arial,sans-serif; font-weight:700;
+  font-size:5.1cqw; letter-spacing:-.084em; line-height:.96;
+  white-space:nowrap; margin:0 0 .55cqw -.06em; transition:transform .5s cubic-bezier(.2,.8,.1,1);
+  transform-origin:bottom left;
+}
+.reel-b .destination h2 {font-size:4.74cqw}
+.reel .destination p {
+  max-width:23.8ch; margin:0;
+  font:500 1.205cqw/1.14 Arial,sans-serif; letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.destination:is(:hover,:focus-visible) {color:white}
+.destination:is(:hover,:focus-visible) h2 {transform:skewX(-9deg) translateX(.12em)}
+.gates {display:flex; width:73%; gap:.38cqw; position:relative}
+.gate {flex:1; position:relative; min-width:0}
+.gate .clip {width:100%; border-radius:.26cqw; box-shadow:0 0 .12cqw #fff5}
+.gate::before,.gate::after,.stamp {
+  position:absolute; color:var(--edge); opacity:.84;
+  font:500 .65cqw/1 var(--mono); white-space:nowrap; letter-spacing:.06em;
+}
+.gate::before {content:attr(data-n) '  ▸'; top:calc(100% + .48cqw)}
+.gate::after {content:attr(data-print); top:calc(100% + .48cqw); right:0}
+.stamp {bottom:1.7cqw; left:2.8cqw; letter-spacing:.24em; opacity:.64}
+.reel-b .stamp {left:auto; right:3.3cqw}
+.gate .clip {transition:transform .35s cubic-bezier(.22,.9,.2,1),filter .4s; display:block}
+.gate .clip:is(:hover,:focus-visible) {
+  transform:perspective(50cqw) translateZ(2cqw) rotateY(-6deg) rotateX(4deg);
+  filter:drop-shadow(0 .3cqw .4cqw #0006) brightness(1.1);
+}
+.rays {
+  position:absolute; z-index:3; pointer-events:none; inset:0; opacity:0;
+  background:linear-gradient(85deg,transparent 16%,#ffefd58a 20%,#ffeec818 47%,#fffbd03a 88%);
+  mix-blend-mode:screen; transition:opacity .22s;
+}
+.glimmer {
+  position:absolute; width:36%; aspect-ratio:1; pointer-events:none;
+  left:24.32%; top:76.65%; translate:-50% -50%;
+  background:radial-gradient(circle,#fff 0%,#fff7cf 2%,#ffd47799 7%,#ffa86223 40%,transparent 69%);
+  mix-blend-mode:screen; opacity:0; transition:opacity .2s;
+}
+.screen {
+  position:absolute; top:4.1%; right:7.8%; width:40%; aspect-ratio:16/9;
+  z-index:4; pointer-events:none; transform-origin:left center;
+  opacity:0; transform:perspective(65cqw) rotateY(-12deg) scale(.74);
+  transition:opacity .2s, transform .55s cubic-bezier(.17,.88,.13,1);
+  background:#09070b; box-shadow:0 0 3cqw #ffffd81e, 0 0 1cqw #ffde9c3d;
+  border-radius:.61cqw; overflow:hidden;
+}
+.screen canvas {display:block; width:100%; height:100%; object-fit:cover}
+.screen::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(transparent 38%,#30170458); box-shadow:inset 0 0 .7cqw #fff8;
+}
+.on .lens {transform:translateX(-50%) scale(.86)}
+.on .screen {opacity:1; transform:perspective(65cqw) rotateY(-7deg) scale(1); transition-delay:.1s}
+.on .rays,.on .glimmer {opacity:.93; transition-delay:.09s}
+@media(max-aspect-ratio:11/10),(max-width:760px) and (orientation:portrait){
+  .cinema {width:min(100vw,61svh); min-width:min(100vw,360px); aspect-ratio:100/162}
+  .lens {width:72%; top:0; left:14%}
+  .reel {width:87%; height:31.3%; left:6.5%; top:30%; flex-direction:column; padding:3.7cqw 2.35cqw 4.7cqw; gap:2cqw}
+  .reel-b {top:65%; --roll:2deg}
+  .reel .destination {width:100%; height:auto; flex:1; padding:0 1.8cqw; flex-direction:column; align-items:flex-start; justify-content:center}
+  .reel .destination h2,.reel-b .destination h2 {font-size:14.5cqw; margin:0 0 1.6cqw -.065em}
+  .reel .destination p {font-size:3.85cqw; max-width:34ch; width:100%; text-wrap:pretty; line-height:1.2}
+  .gates {width:100%; gap:.7cqw}
+  .gate::before,.gate::after,.stamp {font-size:1.33cqw}
+  .gate::after {display:none}
+  .gate::before {top:calc(100% + 1cqw)}
+  .stamp,.reel-b .stamp {left:auto; right:3cqw; bottom:2.25cqw}
+  .screen {width:61%;right:5%; top:3%}
+  .on .lens {transform:translateX(-17%) scale(.39)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinema *,.cinema *::after {transition:none!important}
+  .on .screen,.on .glimmer,.on .rays {display:none}
+  .on .lens {transform:none}
+}
+.reel:not(.pulling) {transition:transform .63s cubic-bezier(.2,1.36,.38,.98)}
+.reel .clip img,.reel .destination {-webkit-user-drag:none}

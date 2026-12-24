@@ -1,0 +1,138 @@
+/* Two proofs on a graphite desktop. Measurements are relative to the desk. */
+:root {
+  --grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.2,.8,.25,1);
+}
+html,body {background:#232327}
+main {
+  min-height:100vh; min-height:100svh; display:grid; place-items:center; overflow:clip;
+  background:radial-gradient(ellipse 83% 102% at 31% 11%,#464545 0%, #333237 48%,#222327 84%,#1b1b21);
+  position:relative; isolation:isolate;
+}
+main::before {content:"";position:absolute; inset:0; pointer-events:none; background:var(--grain); opacity:.19; mix-blend-mode:overlay}
+.desk {
+  position:relative; container-type:inline-size; width:min(90vw,144svh,1800px);
+  aspect-ratio:100/62; isolation:isolate;
+}
+.desk .wordmark {
+  position:absolute; width:42%; left:29%; top:0; z-index:4; transform:rotate(-1.5deg);
+  filter:drop-shadow(.08cqw .31cqw .22cqw #09090fa6) drop-shadow(.25cqw 1.3cqw .83cqw #0a091158);
+}
+.leaf {
+  position:absolute; width:54%; height:32.6cqw; border-radius:.08cqw;
+  isolation:isolate; cursor:pointer; color:#231f1c;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ry:0deg; --rx:0deg; --shine:45%;
+  --key:0 .09cqw .04cqw #fff9 inset, .05cqw -.1cqw .06cqw #1918125c inset;
+  box-shadow:var(--key), .05cqw .2cqw .22cqw #0d0f18a8, .25cqw 1.1cqw 1.9cqw -.49cqw #07081290;
+  transform:perspective(150cqw) rotate(var(--rest));
+  transition:transform .68s var(--ease),box-shadow .6s var(--ease);
+}
+.leaf::before,.leaf::after {content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit}
+.leaf::before {background:radial-gradient(ellipse at var(--shine) -20%,#fff9,transparent 57%); opacity:.02; transition:opacity .4s}
+.leaf::after {background:var(--grain); opacity:.29; mix-blend-mode:multiply}
+.stock {
+  left:1.4%; top:22.3cqw; --rest:-6deg; --lift:-2.6deg;
+  background:linear-gradient(103deg,#e6e0d1 0%,#f2ecdc 5%,#f8f2e6 33%,#ece5d5 72%,#e6decc 95%,#f4efdb);
+}
+.vellum {
+  left:48.8%; top:26.4cqw; width:50%; --rest:4.3deg; --lift:2deg; color:#123795;
+  background:linear-gradient(106deg,#a3baefc4,#acc8f0e8 21%,#c3dff7f7 60%,#bdd6f9fa 84%,#afccf0f5);
+  -webkit-backdrop-filter:blur(.14cqw); backdrop-filter:blur(.14cqw);
+}
+.vellum::after {mix-blend-mode:overlay; opacity:.31}
+.printing {position:absolute; inset:0 auto 0 4cqw; width:40.5cqw}
+.vellum .printing {left:3.8cqw; width:42.4cqw}
+.slug,.proofs figcaption {
+  font:400 1.02cqw/1.15 var(--mono); text-transform:uppercase; letter-spacing:-.035em;
+}
+.slug {position:absolute; top:2.05cqw; display:flex; gap:1.45cqw; align-items:baseline}
+.slug span {font-weight:700}
+.destination {display:block; padding-top:5.1cqw}
+.destination::before {content:""; position:absolute; inset:0 -8cqw 0 -4cqw}
+.vellum .destination::before {inset:0 -3.8cqw}
+.destination h2 {
+  font:700 9.55cqw/.97 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.062em; margin:0 0 1.05cqw -.054em; white-space:nowrap;
+}
+.vellum h2 {font-size:8.37cqw; margin-top:.87cqw; margin-bottom:1.32cqw; letter-spacing:-.068em}
+.destination p {font-size:1.8cqw; font-weight:500; letter-spacing:-.035em; line-height:1.055; max-width:29cqw; text-wrap:balance}
+.press-mark {position:absolute; top:5.1cqw; right:0; width:8.6cqw; pointer-events:none;transition:transform 1s var(--ease)}
+.vellum .press-mark {width:6.9cqw; top:6.45cqw; right:-.3cqw}
+.proofs {display:flex; gap:.41cqw; position:absolute; top:21.95cqw; width:100%; pointer-events:none}
+.proofs figure {margin:0; flex:1 1 0; min-width:0}
+.proofs figcaption {margin-top:.65cqw; white-space:nowrap}
+.proofs .clip {
+  width:100%; pointer-events:auto; transform-origin:50% 75%;
+  transition:transform .43s var(--ease),box-shadow .43s var(--ease),filter .3s;
+  filter:saturate(.78) contrast(.98); isolation:isolate;
+}
+.proofs .clip::after {content:""; position:absolute; inset:0; background:#cfb794; mix-blend-mode:multiply; opacity:.19; pointer-events:none; transition:opacity .3s}
+.vellum .proofs .clip::after {background:#8bbef7; opacity:.53}
+.proofs .clip:focus-visible,.destination:focus-visible {outline:2px dashed currentColor; outline-offset:.3cqw}
+.tab {
+  position:absolute; top:5.13cqw; left:-1.05cqw; width:2.06cqw; height:6.4cqw;
+  background:linear-gradient(to right,#ff4b11 0%,#f94a11 46%,#ba3000 49%,#ff6b2d 53%,#ff4813 59%);
+  border-radius:.19cqw 0 0 .19cqw; transform:rotate(.8deg); pointer-events:none;
+  box-shadow:.04cqw .13cqw .15cqw #1d120844,inset .05cqw .065cqw .04cqw #ffcc8866;
+}
+.wire {
+  position:absolute; right:3.35cqw; top:-1.06cqw; width:2.52cqw; pointer-events:none;
+  transform:rotate(11deg); filter:drop-shadow(.03cqw .08cqw .04cqw #0f101ecc) drop-shadow(.12cqw .18cqw .07cqw #17213964);
+}
+@media (hover:hover) and (pointer:fine) {
+  .leaf:hover {
+    transform:perspective(150cqw) translateY(-1.18cqw) rotate(var(--lift)) rotateY(var(--ry)) rotateX(var(--rx));
+    box-shadow:var(--key),.1cqw .59cqw .78cqw #0d0f1866,.5cqw 2.2cqw 3.3cqw -.8cqw #080910b3;
+    transition-duration:.45s;
+  }
+  .leaf:hover::before {opacity:.38}
+  .stock:hover .press-mark {transform:rotate(120deg)}
+  .vellum:hover .press-mark {transform:rotate(28deg)}
+  .leaf:has(.clip:hover),.leaf:has(.clip:focus-visible) {z-index:3}
+  .proofs .clip:is(:hover,:focus-visible) {
+    z-index:6; filter:none; transform:scale(1.68) rotate(calc(-1 * var(--lift)));
+    box-shadow:0 0 0 .2cqw #fffbf0,.12cqw .43cqw .63cqw #10132677,.24cqw 1.5cqw 2.3cqw -.52cqw #01051784;
+  }
+  .proofs .clip:is(:hover,:focus-visible)::after {opacity:0}
+}
+.desk .leaf.opening {z-index:8;pointer-events:none}
+@media (max-aspect-ratio:11/10), (max-width:760px) and (orientation:portrait) {
+  .desk {width:min(88vw,56svh,760px); aspect-ratio:100/164}
+  .desk .wordmark {width:80%;left:10%}
+  .leaf {width:96%;left:0%;height:60cqw}
+  .stock {top:41.6cqw;--rest:-3.3deg;--lift:-1.8deg}
+  .vellum {top:101.5cqw;left:4%;--rest:3.1deg;--lift:1.6deg}
+  .leaf .printing {left:6.25cqw; width:83.5cqw}
+  .slug,.proofs figcaption {font-size:2.4cqw}
+  .slug {top:3.8cqw;gap:3cqw}
+  .leaf .destination::before {inset:0 -6.25cqw}
+  .destination {padding-top:8.8cqw}
+  .destination h2 {font-size:16.5cqw; margin-bottom:1.3cqw}
+  .vellum h2 {font-size:15.4cqw;margin-top:.8cqw; margin-bottom:1.65cqw}
+  .destination p {font-size:4.2cqw; max-width:67cqw}
+  .press-mark,.vellum .press-mark {width:13cqw;top:9.8cqw;right:0}
+  .proofs {top:38cqw;gap:.9cqw}
+  .proofs figcaption {margin-top:1.05cqw}
+  .tab {left:-2.1cqw;width:4.1cqw;top:11cqw;height:12cqw}
+  .wire {width:3.65cqw; right:6.4cqw;top:-1.6cqw}
+}
+@media (prefers-reduced-motion:reduce) {
+  .desk .leaf,.desk .leaf:hover {transform:rotate(var(--rest)); transition:none}
+  .desk .leaf * {transition:none}
+  .desk .press-mark {transform:none!important}
+}
+/* On phones, leave a held proof large enough to watch and to tap again. */
+@media (hover:none), (pointer:coarse) {
+  .leaf:has(.clip.is-previewing) {z-index:3}
+  .proofs .clip.is-previewing {
+    z-index:6; filter:none; transform:scale(1.87) rotate(calc(-1 * var(--rest)));
+    box-shadow:0 0 0 .48cqw #fffbf0,.16cqw .52cqw .72cqw #10132677,.25cqw 1.6cqw 2.5cqw -.52cqw #01051784;
+  }
+  .proofs .clip.is-previewing::after {opacity:0}
+}
+.proofs figure:first-child .clip {transform-origin:15% 76%}
+.proofs figure:last-child .clip {transform-origin:85% 76%}
+@media (prefers-reduced-motion:reduce) {
+  .desk .proofs .clip:is(:hover,:focus-visible,.is-previewing) {transform:none}
+}
