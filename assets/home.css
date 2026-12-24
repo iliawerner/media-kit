@@ -1,4 +1,4 @@
-.home{overflow-x:clip}
+.home .stage{overflow:clip}
 .home main{
   width:min(89%,1190px,142svh);min-height:100vh;min-height:100svh;max-width:none;
   display:flex;flex-direction:column;justify-content:center;
@@ -35,6 +35,10 @@
 .deck:not(.enhanced) .card:is(:focus-visible,:hover){z-index:8;transform:translate(-50%,-61%)}
 .deck.enhanced .card{left:50%;top:50%}
 .deck.enhanced{cursor:pointer}
+.deck:not(.rendered) .card img[data-pan]{object-position:right;transform:translateX(var(--crop,0%))}
+.deck:not(.rendered) .card:has(img[data-pan]){background:#f6f6f6}
+.deck:not(.rendered) .card:has(img[src$="clean.webp"]){background:#1096aa}
+.deck:not(.rendered) .card:has(img[src$="glass.webp"]){background:#b8b9c1}
 .choice{display:block;text-decoration:none;position:relative}
 .choice strong{display:flex;align-items:center;gap:.5em;font-size:clamp(25px,min(2.25vw,4svh),34px);letter-spacing:-.065em;line-height:1.15;padding:clamp(15px,2svh,24px) 0 .3em}
 .choice strong:after{content:"";height:1px;background:var(--line);flex:1}

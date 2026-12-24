@@ -24,14 +24,19 @@ function stopPreview() {
   if(!preview) return;
   const c=preview;
   preview=null;
-  if(c.video){
-    c.video.pause();
-    c.video.removeAttribute('src');
-    c.video.load();
-    c.video.remove();
-    c.video=null;
-  }
-  c.mix=0;
+  const video=c.video;
+  if(!video) return;
+  video.pause();
+  video.classList.remove('visible');
+  // Keep the last decoded frame until the print has faded back in.
+  const release=()=>{
+    video.removeAttribute('src');
+    video.load();
+    video.remove();
+    if(c.video===video){c.video=null;c.mix=0;c.refresh()}
+  };
+  if(document.hidden||viewer.open||reduced.matches) release();
+  else setTimeout(release,145);
   c.refresh();
 }
 function playPreview(c) {
@@ -41,19 +46,20 @@ function playPreview(c) {
   preview=c;
   timer=setTimeout(()=>{
     if(c!==preview) return;
+    c.mix=0;
     const video=c.video=document.createElement('video');
     video.muted=video.defaultMuted=video.loop=video.playsInline=true;
     video.setAttribute('aria-hidden','true');
     video.disablePictureInPicture=true;
     c.link.append(video);
     function arrived() {
-      if(c.video!==video) return;
+      if(c.video!==video||c!==preview) return;
       c.frame++;
       c.refresh();
       video.requestVideoFrameCallback?.(arrived);
     }
     video.addEventListener('playing',()=>{
-      if(c.video!==video) return;
+      if(c.video!==video||c!==preview) return;
       video.classList.add('visible');
       arrived();
     },{once:true});
@@ -119,7 +125,8 @@ function mount(deck,side) {
     const [x,y,roll]=side?
       [[.263,.258,-13],[.418,.208,-4],[.581,.216,7],[.735,.268,17]][i]:
       [[.265,.267,-17],[.42,.216,-6.5],[.58,.207,4],[.737,.255,14]][i];
-    return {link,deck,i,img:link.querySelector('img'),refresh,x,y,roll,pose:{x,y},
+    const img=link.querySelector('img');
+    return {link,deck,i,img,pan:Number(img.dataset.pan)||0,refresh,x,y,roll,pose:{x,y},
       rank:side?3-i:i,lift:0,push:0,wave:0,mix:0,frame:0,video:null};
   });
   const api={deck,choose,cards,front,active:()=>picked,mode:()=>mode};
@@ -180,14 +187,19 @@ function mount(deck,side) {
       const ry=rad*(outer*3.5*(1-t)+motion.tx*9*t);
       const rz=rad*((c.roll+outer*1.55*spread+2*c.push)*(1-t)+t*(outer*.75+motion.tx*1.18)+c.wave*28);
       const x=atRest+(toX-atRest)*t+shift+c.wave*.13;
-      const y=c.y+(.156-c.y)*t+Math.abs(c.push)*.033-.013*spread*(1-t)-c.wave*.16;
+      const arc=t*(1-t);
+      const y=c.y+(.128-c.y)*t-.084*arc+Math.abs(c.push)*.050*(1-t)-.008*spread*(1-t)-c.wave*.16;
       const z=.003*c.rank+.282*t;
       const curl=.015*(1-t)+clamp(-c.vlift*.019+c.wave*.36+.055*motion.tx*t,-.146,.146);
       c.pose={x,y,z,rx,ry,rz,curl,lift:t};
-      c.layer=c.rank+(t>.17?5+t*5:0);
+      c.layer=c.rank+(t>.45?5+t*5:0);
+      if(c.pan) c.link.style.setProperty('--crop',100*(1-t)*c.pan+'%');
       c.outline=selected&&mode==='key';
       c.link.style.transform='translate(-50%,-50%) translate('+((x-.5)*w)+'px,'+(y*w-h/2)+'px) perspective('+(w*1.55)+'px) translateZ('+(z*w)+'px) rotateZ('+rz+'rad) rotateX('+rx+'rad) rotateY('+ry+'rad)';
-      if(c.video?.readyState>=2&&!c.video.paused){
+      if(c.mix>0&&preview!==c){
+        c.mix=Math.max(0,c.mix-dt*7.5);
+        moving=true;
+      }else if(c.video?.readyState>=2&&!c.video.paused){
         c.mix=Math.min(1,c.mix+dt*5.4);
         if(c.mix<1) moving=true;
         if(!c.video.requestVideoFrameCallback){moving=true;c.frame++}
@@ -205,7 +217,7 @@ function mount(deck,side) {
     if(retained&&picked>=0){
       const {pose}=cards[picked];
       const dx=Math.abs(x-pose.x);
-      if(y<.183&&dx<.303 || y<.245&&dx<.10) return picked;
+      if((y<.202&&dx<.303)||(y<.25&&dx<.116)) return picked;
     }
     let best=-1;
     for(const c of cards){
