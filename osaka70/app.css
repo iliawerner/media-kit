@@ -148,3 +148,6 @@ body:has(dialog[open]){overflow:hidden}
 #map .os-all{background:#14130f;color:#fff3cf;padding:.72em 1.19vw;display:flex;justify-content:space-between;align-items:center;font:700 clamp(15px,1.2vw,27px)/1 Archivo,sans-serif;letter-spacing:-.02em;box-shadow:.34vw .34vw 0 #14130f}
 #map .os-all:hover,#map .os-all:focus-visible{color:#ffdd39}
 @media(max-width:760px){#map .os-all{padding:.7em 2vw}}
+
+body:not(.quiet,.plate) #os-view .os-foot{padding-right:190px}
+@media(max-width:1000px){body:not(.quiet,.plate) #os-view .os-foot{padding-right:4cqw;padding-bottom:68px}}

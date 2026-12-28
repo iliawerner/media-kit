@@ -99,6 +99,7 @@ function list(){
 }
 const opt=()=>'<option value="all">Все 80 вариантов</option>'+groupList.map(([k,g])=>`<optgroup label="${titles[k]}">${g.map(b=>`<option value="${b.id}" ${b.id===current?'selected':''}>${num(blocks.indexOf(b))}　${b.title} ${letters[chosen[b.id]]||''}</option>`).join('')}</optgroup>`).join('')
 function overview(){
+ const resume=lab.hidden?null:current
  current='all'
  if(lab.hidden){lastY=scrollY;site.hidden=true;lab.hidden=false;toggle.hidden=true;document.body.classList.add('in-lab')}
  lab.innerHTML=`<div class="lb-top"><strong>${home.logo} Osaka ’70</strong><button data-ops="summary" class="lb-count">Мой выбор　${code().replaceAll('_','').length}/${blocks.length}</button>
@@ -108,7 +109,8 @@ function overview(){
  ${blocks.map((b,j)=>`<section id="grid-${b.id}"><button class="lb-title" data-bid="${b.id}"><span>${num(j)}</span>${b.title}　↗</button><div class="lb-reel">${b.variants.map((item,i)=>`<div class="lb-mini ${chosen[b.id]===i?'is-on':''}"><button class="lb-examine" aria-label="Открыть ${item.name}" data-examine="${b.id}" data-var="${i}"><img src="assets/proofs/${b.id}-${i}.webp" alt="${item.name}"></button><button data-quick="${b.id}" data-var="${i}" aria-pressed="${chosen[b.id]===i}"><b>${letters[i]}</b><span>${item.name}</span></button></div>`).join('')}</div></section>`).join('')}
  <div class="lb-bottom"><button data-ops="summary">Мой выбор</button><button data-ops="exit">Смотреть сайт ↗</button></div></main>`
  setUrl()
- scrollTo(0,0)
+ if(resume&&$('grid-'+resume))$('grid-'+resume).scrollIntoView()
+ else scrollTo(0,0)
 }
 function chooseQuick(b,i){
  if(chosen[b]===i)delete chosen[b];else chosen[b]=i
