@@ -15,15 +15,18 @@ const blockPage=b=>Object.keys(pages).find(k=>pages[k].blocks.includes(b))||'hom
 const $=id=>document.getElementById(id)
 const site=$('os-view'),lab=$('lab'),toggle=$('os-toggle'),overlay=$('os-overlay')
 const q=new URLSearchParams(location.search)
-let chosen={}, cleanup, timer, quiet=q.has('clean'),page='home',current='arrival',cols=2,lastY=0
-const storeKey='osaka.70.picks.v1'
-try {chosen=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}} catch{}
+const edition={mast:'A',arrival:'A',highlights:'B',moon:'A','pav-world':'A','pav-industry':'C','pav-symbol':'A','events-plaza':'E','events-days':'A','events-night':'A','visit-train':'B','visit-map':'A','visit-ticket':'A',reels:'C',frames:'B',imprint:'D'}
+const approved=blocks.map(b=>edition[b.id]).join('')
+let chosen={}, cleanup, timer, quiet=q.has('clean')||(!q.has('lab')&&!q.has('set')),page='home',current='arrival',cols=2,lastY=0
+const storeKey='osaka.70.picks.v2'
 const valid=c=>c&&new RegExp('^[A-E_]{'+blocks.length+'}$').test(c)
 function applyCode(str){chosen={};Array.from(str).forEach((c,i)=>{if(c!=='_')chosen[blocks[i].id]=letters.indexOf(c)})}
-if(valid(q.get('set')))applyCode(q.get('set'))
+let draft
+if(q.has('lab'))try{draft=localStorage.getItem(storeKey)}catch{}
+applyCode([q.get('set'),draft,approved].find(valid))
 const code=()=>blocks.map(b=>letters[chosen[b.id]]||'_').join('')
 function save(){
- try{localStorage.setItem(storeKey,JSON.stringify(chosen))}catch{}
+ try{localStorage.setItem(storeKey,code())}catch{}
 }
 function addr(target=location.hash){
  const u=new URL(location.href)
