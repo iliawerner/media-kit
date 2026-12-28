@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<base href="/osaka70/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffdd39">
+<meta name="robots" content="noindex,nofollow">
+<title>Hello, Osaka! — Expo ’70 · Design Lovers</title>
+<meta name="description" content="Travel to the Japan World Exposition, Osaka 1970. A speculative web guide by Design Lovers with a film programme and photo archive.">
+<link rel="icon" href="assets/flower.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/roman.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/archivo.woff2">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="modules/home.css">
+<link rel="stylesheet" href="modules/pav.css">
+<link rel="stylesheet" href="modules/events.css">
+<link rel="stylesheet" href="modules/visit.css">
+<link rel="stylesheet" href="modules/films.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="os-view"></div>
+<button type="button" id="os-toggle" lang="ru"><span></span> Варианты · 80</button>
+<div id="lab" lang="ru" hidden></div>
+<dialog id="os-overlay"></dialog>
+<svg id="guide" aria-hidden="true" hidden><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".027" numOctaves="3" seed="2" result="wave"/><feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs><path id="shape" filter="url(#ink)"/></svg>
+<svg id="arrowCursor" viewBox="0 0 34 44" hidden aria-hidden="true"><path d="M1.7 1.8 1.7 35.2 10.5 26.7 16.6 41.1 24.3 37.7 18.1 23.7 30.5 23.7Z" stroke-linejoin="round" stroke-width="2.6" stroke="#fff" fill="#131313"/></svg><div id="toast" role="status"></div>
+<noscript>Enable JavaScript to explore the Expo ’70 guide.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>
